@@ -65,11 +65,20 @@ home-screen web app on an iPhone. **Long-term it becomes a public app for other 
   `state.quotes`) → training card with "✓ Done as planned" (fills actual from plan/target, completes the day) → Fuel left
   (foldable) → Recovery cool-down (foldable, `PT.stretchBlock`). ＋ button (`PT.quickAdd`): day picker → Session / Meal / Recovery / Event.
 - Theme: `settings.theme` auto|light|dark; auto = `html.light` by day, dark after sunset (`PT.applyTheme`). Light overrides in style.css.
-- Owner's choices still to build: Calendar week/month/day views; Sessions tab opening on sport folders (Strength · Run · Swim · MMA · Recovery);
-  goals on Progress first, goal ladder with text steps + optional attached session placed in the calendar (training blocks later);
-  owner's own recovery list with stretch sets tied to session types (combined when sessions are stacked); swims in laps (18 m pool)
-  with stroke + pace; shifts typed in this app; "Save + next week" planning; Claude auto-updates (updates.json, applied on refresh
-  with a safety copy first); goal "why" line on Today.
+- Calendar (`plan.js`): Week · Month · Day switch (`calMode`); month grid (`monthView`); day view has ‹ › day arrows;
+  `PT.weekShiftsSheet(ws)` = shifts for a whole week with usual-shift chips, "Save + next week".
+- Sessions tab (`recover.js` library view): sport tiles Strength · Run · Swim · Bike · MMA · Recovery → `#/library/sport/<id>`
+  (saved sessions of that sport + its exercises), then the libraries.
+- Swims: laps entries have `en.stroke` (`PT.STROKES`); pace /100m from sets × laps × pool (`settings.poolM`, 18 m); both go into logs.
+- Recovery routines: `routine.forTags` = folders that auto-add the routine on days containing them; several combine (`PT.stretchList`).
+- Goals (`js/goals.js`): items in `state.goalAreas[].items` now have `steps: [{id,title,done,sessionId?,date?}]`. Progress opens with
+  goals (`PT.goalsBlock`), goal page `#/progress/goal/<id>` (add/edit/reorder steps, "Place in calendar" puts the step's session
+  — or an event — on a day tagged `goalId`/`stepId`). Today shows "Why today matters" (`PT.whyBlock`) for steps on that day.
+  Training blocks (multi-week) are a later upgrade.
+- Claude updates (`js/updates.js`): add entries to `docs/updates.json` (unique `id`, never reuse). Applied automatically on open,
+  copy of data first in `pt.v1.preupdate`, ids stored in `state.appliedUpdates`. Only ADDS (new ids/names): sessions, exercises,
+  customStretches, routines, foods, meals, quotes, goalAreas (+items, +steps), goalSteps [{goalId|goalMatch, steps}].
+  Repo is PUBLIC — no personal details in updates.json.
 
 ## Status
 

@@ -20,7 +20,68 @@ PT.dayTags = date => {
 };
 PT.dayFuel = date => PT.sumMacros(PT.state.foodLog[date] || []);
 
-PT.views.plan = function (parts) { return parts[1] ? dayView(parts[1]) : weekView(); };
+let calMode = 'week', monthAnchor = null;
+PT.views.plan = function (parts) {
+  if (parts[1]) return dayView(parts[1]);
+  return calMode === 'month' ? monthView() : weekView();
+};
+// Week · Month · Day switch at the top of the Calendar
+function modeSeg() {
+  return PT.seg([['week', 'Week'], ['month', 'Month'], ['day', 'Day']], calMode, v => {
+    if (v === 'day') { location.hash = '#/plan/' + PT.today(); return; }
+    calMode = v; PT.render();
+  });
+}
+
+/* ---------- month: grid with training, done and shifts ---------- */
+function monthView() {
+  const today = PT.today();
+  if (!monthAnchor) monthAnchor = today.slice(0, 8) + '01';
+  const first = PT.parse(monthAnchor), y = first.getFullYear(), m = first.getMonth();
+  const start = PT.weekStart(monthAnchor), daysIn = new Date(y, m + 1, 0).getDate();
+  const cells = []; for (let d = start; ; d = PT.addDays(d, 1)) { cells.push(d); if (cells.length % 7 === 0 && (PT.parse(d).getMonth() !== m || PT.parse(d).getDate() === daysIn)) break; if (cells.length > 42) break; }
+  const move = n => { monthAnchor = PT.dstr(new Date(y, m + n, 1)); PT.render(); };
+  let trained = 0, planned = 0;
+  const cell = d => {
+    const inM = PT.parse(d).getMonth() === m, exs = PT.dayExs(d), done = PT.dayCompleted(d), sh = (PT.state.plan[d] || {}).shift;
+    if (inM && exs.length) { planned++; if (done) trained++; }
+    return h('a', { class: 'mcell' + (inM ? '' : ' out') + (d === today ? ' is-today' : ''), href: '#/plan/' + d },
+      h('b', {}, PT.parse(d).getDate()),
+      h('div', { class: 'mdots' }, exs.length ? h('i', { class: done ? 'ok' : d < today ? 'miss' : 'pl' }) : null, sh ? h('i', { class: 'sh' }) : null),
+      exs.length ? h('small', {}, (PT.dayTitle(d) || '').replace(/ day$/, '')) : null);
+  };
+  const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const grid = h('div', { class: 'mgrid' }, ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => h('div', { class: 'mhead' }, x)), cells.map(cell));
+  return h('div', {}, h('h1', {}, 'Calendar'), modeSeg(),
+    h('div', { class: 'wk-nav' },
+      h('button', { class: 'icon-btn', 'aria-label': 'Previous month', onclick: () => move(-1) }, PT.icon('left')),
+      h('div', { class: 'wk-title' }, h('b', {}, MN[m] + ' ' + y), h('div', { class: 'small' }, planned ? trained + ' of ' + planned + ' training days done' : 'Nothing planned yet')),
+      h('button', { class: 'icon-btn', 'aria-label': 'Next month', onclick: () => move(1) }, PT.icon('right'))),
+    grid,
+    h('div', { class: 'small muted mkey' }, h('i', { class: 'pl' }), ' planned  ', h('i', { class: 'ok' }), ' done  ', h('i', { class: 'miss' }), ' missed  ', h('i', { class: 'sh' }), ' shift'));
+}
+
+/* ---------- shifts for a whole week, with "Save + next week" for planning 2–4 weeks ahead ---------- */
+PT.weekShiftsSheet = function (ws) {
+  const presets = PT.state.settings.shiftPresets || [];
+  const rows = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = PT.addDays(ws, i), sh = (PT.state.plan[d] || {}).shift; return { d, off: !sh, start: sh ? sh.start : '16:00', end: sh ? sh.end : '00:30' }; });
+  const box = h('div', {});
+  const sheet = PT.sheet('Shifts · week of ' + PT.niceDate(ws), box);
+  const draw = () => PT.fill(box,
+    presets.length ? h('p', { class: 'small muted', style: { marginTop: 0 } }, 'Tap a usual shift to fill a day, or type times.') : null,
+    rows.map(r => h('div', { class: 'shrow' },
+      h('div', { class: 'shrow-d' }, h('b', {}, PT.dayName(r.d)), h('small', {}, PT.parse(r.d).getDate())),
+      h('div', { class: 'grow' },
+        h('div', {}, h('span', { class: 'chip' + (r.off ? ' on' : ''), onclick: () => { r.off = true; draw(); } }, 'Off'),
+          presets.map(p => h('span', { class: 'chip' + (!r.off && r.start === p.start && r.end === p.end ? ' on' : ''), onclick: () => { r.off = false; r.start = p.start; r.end = p.end; draw(); } }, p.start + '–' + p.end))),
+        r.off ? h('button', { class: 'back small', style: { margin: 0 }, onclick: () => { r.off = false; draw(); } }, '+ Other times') :
+          h('div', { class: 'grid2' }, h('input', { type: 'time', value: r.start, oninput: e => r.start = e.target.value }), h('input', { type: 'time', value: r.end, oninput: e => r.end = e.target.value }))))),
+    h('div', { class: 'row', style: { marginTop: '12px' } },
+      h('button', { class: 'btn grow', onclick: () => { save(); sheet.close(); PT.render(); PT.toast('Shifts saved'); } }, 'Save'),
+      h('button', { class: 'btn ghost grow', onclick: () => { save(); sheet.close(); anchor = PT.addDays(ws, 7); PT.render(); PT.toast('Saved · next week'); PT.weekShiftsSheet(PT.addDays(ws, 7)); } }, 'Save + next week')));
+  const save = () => { rows.forEach(r => { ensureDay(r.d).shift = r.off ? null : { start: r.start, end: r.end }; }); PT.save(); };
+  draw();
+};
 PT.views.log = function (parts) { return dayView(parts[1]); }; // old links to a session log now open the day
 
 /* ---------- week: today big at the top, then the week as slim rows ---------- */
@@ -33,7 +94,7 @@ function weekView() {
   const label = anchor === thisWs ? 'This week' : anchor === PT.addDays(thisWs, 7) ? 'Next week' : anchor === PT.addDays(thisWs, -7) ? 'Last week' : 'Week of ' + PT.niceDate(anchor);
   const move = n => { anchor = PT.addDays(anchor, n); PT.render(); };
   return h('div', {},
-    h('h1', {}, 'Calendar'),
+    h('h1', {}, 'Calendar'), modeSeg(), h('div', { style: { height: '12px' } }),
     PT.photoNudge ? PT.photoNudge() : null,
     h('div', { class: 'wk-nav' },
       h('button', { class: 'icon-btn', 'aria-label': 'Previous week', onclick: () => move(-7) }, PT.icon('left')),
@@ -43,6 +104,7 @@ function weekView() {
     PT.weeklyCard ? PT.weeklyCard(anchor) : null,
     h('div', { class: 'wk-tools' },
       anchor !== thisWs ? h('button', { class: 'btn ghost small', onclick: () => { anchor = thisWs; PT.render(); } }, 'Back to this week') : null,
+      h('button', { class: 'btn ghost small', onclick: () => PT.weekShiftsSheet(anchor) }, 'Enter shifts for this week'),
       h('button', { class: 'btn ghost small', onclick: copyShifts }, 'Copy last week’s shifts'),
       h('button', { class: 'btn ghost small', onclick: () => PT.importSheet() }, 'Import calendar')));
 }
@@ -195,7 +257,8 @@ function dayView(date) {
   const ringBox = h('div', {});
   const refreshRing = () => { const pr = PT.dayProgress(date); PT.fill(ringBox, pr.total ? PT.ring(completed ? pr.total : pr.done, pr.total, 92) : null); };
   refreshRing();
-  const root = h('div', {}, PT.back(date === PT.today() ? '#/today' : '#/plan', date === PT.today() ? 'Today' : 'Calendar'),
+  const root = h('div', {}, h('div', { class: 'row between' }, PT.back(date === PT.today() ? '#/today' : '#/plan', date === PT.today() ? 'Today' : 'Calendar'),
+      h('div', { class: 'row', style: { gap: '6px' } }, h('a', { class: 'icon-btn', href: '#/plan/' + PT.addDays(date, -1), 'aria-label': 'Previous day' }, PT.icon('left')), h('a', { class: 'icon-btn', href: '#/plan/' + PT.addDays(date, 1), 'aria-label': 'Next day' }, PT.icon('right')))),
     h('div', { class: 'day-hero' },
       h('div', { class: 'grow' },
         h('div', { class: 'eyebrow' + (completed ? ' ok' : isToday ? '' : ' muted') }, eyebrow),
@@ -413,7 +476,10 @@ function entryCard(date, en, redraw, planMode) {
   function status() {
     pill.style.display = (PT.dayCompleted(date) && PT.hasActual(en)) || en.skipped ? '' : 'none';
     let txt = '';
-    if (en.kind === 'laps' && +a.laps) txt = '= ' + (+a.sets || 1) * a.laps * PT.pool() + ' m (' + PT.pool() + ' m pool)';
+    if (en.kind === 'laps' && +a.laps) {
+      const m = (+a.sets || 1) * a.laps * PT.pool();
+      txt = '= ' + m + ' m (' + PT.pool() + ' m pool)' + (+a.time ? ' · pace ' + PT.fmtDur(Math.round(a.time / (m / 100))) + ' /100m' : '') + (en.stroke ? ' · ' + en.stroke : '');
+    }
     if (en.kind === 'cardio' && +a.distance && +a.time) txt = 'Pace ' + PT.fmtDur(Math.round(a.time / (en.unit === 'm' ? a.distance / 100 : a.distance))) + (en.unit === 'm' ? ' /100m' : ' /km');
     extra.textContent = txt;
   }
@@ -455,6 +521,8 @@ function entryCard(date, en, redraw, planMode) {
            (PT.FIELDS[en.kind] || []).forEach(k => { if (+p[k]) a[k] = p[k]; });
            saveDone(); el.replaceWith(entryCard(date, en, redraw)); PT.toast('Logged as planned');
          } }, 'Did the plan ✓') : null],
+    en.kind === 'laps' ? h('div', { style: { marginTop: '8px' } }, h('label', { class: 'f' }, 'Stroke'),
+      PT.chips(PT.STROKES.map(x => [x, x]), en.stroke ? [en.stroke] : [], sel => { en.stroke = sel.length ? sel[sel.length - 1] : ''; PT.save(); el.replaceWith(entryCard(date, en, redraw, editPlan)); })) : null,
     range);
   status();
   return el;

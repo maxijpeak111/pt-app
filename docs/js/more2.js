@@ -105,7 +105,7 @@ PT.moreViews.exercises = function (parts) {
     PT.fill(results, rows.length ? rows.map(exCard) : h('div', { class: 'empty' }, 'No matches.'));
   };
   draw('');
-  return h('div', {}, PT.back('#/library', 'Library'), h('h1', {}, 'Exercise library'),
+  return h('div', {}, PT.back('#/library', 'Sessions'), h('h1', {}, 'Exercise library'),
     h('input', { placeholder: 'Search all exercises', oninput: e => draw(e.target.value.trim().toLowerCase()), style: { marginBottom: '4px' } }),
     results);
 };

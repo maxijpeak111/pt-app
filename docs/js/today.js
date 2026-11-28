@@ -140,7 +140,7 @@ PT.views.today = function () {
   return h('div', { class: 'today' }, head,
     q ? h('div', { class: 'quote' }, '“' + q.text + '”', q.by ? h('small', {}, q.by) : null) : null,
     PT.backupNudge ? PT.backupNudge() : null,
-    train, fuel, rec,
+    train, PT.whyBlock ? PT.whyBlock(date) : null, fuel, rec,
     h('a', { class: 'btn ghost block', href: '#/plan', style: { marginTop: '6px' } }, 'This week ›'));
 };
 

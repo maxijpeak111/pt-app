@@ -48,6 +48,10 @@ PT.stretchList = (date, tags, phase, withPicked) => {
     else ((lib && lib.muscles) || []).forEach(t => openTags.add(t));
   });
   if (!exs.length) tags.forEach(t => openTags.add(t)); // e.g. areas picked by hand
+  // your own routines set to "add automatically on days with" any of today's folders (e.g. Swim, Back) — several combine
+  const dayT = new Set(tags || []);
+  (PT.state.routines || []).filter(r => (r.phase || 'after') === phase && (r.forTags || []).some(t => dayT.has(t)))
+    .forEach(r => r.items.forEach(id => { if (!linkedIds.includes(id)) linkedIds.unshift(id); }));
   const linked = linkedIds.map(PT.stretchById).filter(Boolean);
   const fixed = [...picked, ...linked.filter(x => !picked.some(p => p.id === x.id))];
   const pickedIds = new Set(picked.map(x => x.id)), fixedIds = new Set(fixed.map(x => x.id));
@@ -114,26 +118,60 @@ PT.views.library = function (parts) {
   if (sub === 'meals') return PT.mealsView();
   if (sub === 'foods') return PT.foodsView();
   if (sub === 'recovery') return parts[2] === 'r' ? routineEditor(parts[3]) : parts[2] === 'f' ? stretchFolder(parts[3]) : recoveryLibrary();
+  if (sub === 'sport') return sportFolder(parts[2]);
   const s = PT.state;
   const tile = (href, title, sub2) => h('a', { class: 'card tap folder', href },
     h('div', { class: 'row between' }, h('b', { style: { fontSize: '18px' } }, title), h('span', { class: 'red' }, '›')), h('div', { class: 'small muted' }, sub2));
-  return h('div', {}, h('h1', {}, 'Library'),
+  const sportTile = ([id, label, icon]) => {
+    const n = id === 'recovery' ? s.routines.length : sessionsOf(id).length;
+    return h('a', { class: 'sport-tile', href: id === 'recovery' ? '#/library/recovery' : '#/library/sport/' + id },
+      h('span', { class: 'sp-ic' }, icon), h('b', {}, label), h('small', {}, n + (id === 'recovery' ? ' routines' : n === 1 ? ' session' : ' sessions')));
+  };
+  return h('div', {}, h('h1', {}, 'Sessions'),
+    h('div', { class: 'sport-grid' }, SPORTS.map(sportTile)),
+    h('a', { class: 'btn block', href: '#/sessions/new', style: { margin: '14px 0 4px' } }, '+ New session'),
+    h('h2', {}, 'Libraries'),
     tile('#/sessions', '★ Session library', s.sessions.length + ' saved sessions · drop a whole session into any day'),
     tile('#/library/exercises', 'Exercise library', s.exercises.length + ' exercises in body-part folders'),
     tile('#/library/meals', 'Meal library', s.meals.length + ' usual meals · ' + s.foods.length + ' foods · daily macro goals'),
     tile('#/library/recovery', 'Recovery library', s.routines.length + ' routines · warm-ups and stretches by folder'));
 };
 
+/* ---------- Sessions tab: sport folders ---------- */
+const SPORTS = [['strength', 'Strength', '🏋️'], ['run', 'Run', '🏃'], ['swim', 'Swim', '🏊'], ['bike', 'Bike', '🚴'], ['mma', 'MMA', '🥊'], ['recovery', 'Recovery', '🧘']];
+const SPORT_TAGS = { strength: ['chest', 'back', 'shoulders', 'arms', 'legs', 'core', 'full'], run: ['run'], swim: ['swim'], bike: ['bike'], mma: ['mma'] };
+// A saved session belongs to a sport if its type matches, or (for mixed ones) it contains that sport.
+function sessionsOf(sp) {
+  return PT.state.sessions.filter(x => x.type === sp || (sp === 'strength' && x.type === 'other' && (x.exercises || []).some(e => e.kind === 'strength')) ||
+    (x.type === 'other' && (x.tags || []).some(t => (SPORT_TAGS[sp] || []).includes(t)) && sp !== 'strength'));
+}
+function sportFolder(sp) {
+  const meta = SPORTS.find(x => x[0] === sp) || SPORTS[0], tags = SPORT_TAGS[sp] || [];
+  const exs = PT.state.exercises.filter(e => tags.some(t => PT.inFolder(e, t)));
+  const list = sessionsOf(sp);
+  return h('div', {}, PT.back('#/library', 'Sessions'), h('h1', {}, meta[2] + ' ' + meta[1]),
+    h('h2', {}, 'Saved sessions · ' + list.length),
+    list.length ? list.map(x => h('a', { class: 'card tap', href: '#/sessions/' + x.id },
+      h('div', { class: 'row between' }, h('b', {}, x.name || 'Untitled'), h('span', { class: 'red' }, '›')),
+      h('div', { class: 'small muted' }, (x.exercises || []).map(e => e.name).slice(0, 5).join(' · ') || 'No exercises yet'))) :
+      h('div', { class: 'empty' }, 'No ' + meta[1].toLowerCase() + ' sessions saved yet.'),
+    h('a', { class: 'btn block', href: '#/sessions/new' }, '+ New session'),
+    h('h2', {}, 'Exercises · ' + exs.length),
+    exs.length ? h('div', { class: 'card' }, exs.map(e => h('a', { class: 'tc-row', href: '#/library/exercises' },
+      h('span', {}, e.name), h('span', { class: 'muted small' }, PT.hasRange(e) ? 'L1 ' + PT.exText(PT.atLevel(e, 1)) : '')))) : h('div', { class: 'empty' }, 'No exercises in this folder yet.'),
+    h('a', { class: 'btn ghost block', href: '#/library/exercises' }, 'Exercise library ›'));
+}
+
 /* ---------- Recovery library: routines + stretch folders ---------- */
 function recoveryLibrary() {
   const s = PT.state;
   const n = tag => PT.allStretches().filter(x => x.tags.includes(tag)).length;
-  return h('div', {}, PT.back('#/library', 'Library'), h('h1', {}, 'Recovery library'),
+  return h('div', {}, PT.back('#/library', 'Sessions'), h('h1', {}, 'Recovery library'),
     h('p', { class: 'small muted', style: { marginTop: 0 } }, 'Build routines you repeat (e.g. "Post-run cool-down"). On any day, tap Add exercises → ★ Recovery routines to drop one into the Before or After box, or pick single stretches from the folders.'),
     h('h2', {}, 'Routines'),
     s.routines.length ? s.routines.map(r => h('a', { class: 'card tap', href: '#/library/recovery/r/' + r.id },
       h('div', { class: 'row between' }, h('b', {}, r.name || 'Untitled routine'), h('span', { class: 'pill' }, r.phase === 'before' ? 'Before' : 'After')),
-      h('div', { class: 'small muted' }, r.items.map(id => (PT.stretchById(id) || {}).name).filter(Boolean).join(' · ') || 'No moves yet'))) : h('div', { class: 'empty' }, 'No routines yet.'),
+      h('div', { class: 'small muted' }, (r.forTags && r.forTags.length ? 'Auto on: ' + r.forTags.map(PT.tagLabel).join(', ') + ' · ' : '') + (r.items.map(id => (PT.stretchById(id) || {}).name).filter(Boolean).join(' · ') || 'No moves yet')))) : h('div', { class: 'empty' }, 'No routines yet.'),
     h('button', { class: 'btn block', onclick: () => { const r = { id: PT.uid(), name: '', phase: 'after', items: [] }; s.routines.push(r); PT.save(); location.hash = '#/library/recovery/r/' + r.id; } }, '+ New routine'),
     h('h2', {}, 'Warm-ups and stretches by folder'),
     h('div', { class: 'folders' }, PT.TAGS.map(([tag, label]) => h('a', { class: 'folder-tile', href: '#/library/recovery/f/' + tag }, h('b', {}, label), h('span', { class: 'small muted' }, n(tag) + ' moves')))),
@@ -185,6 +223,10 @@ function routineEditor(id) {
       PT.field('Name', h('input', { value: r.name, placeholder: 'e.g. Post-run cool-down', oninput: e => { r.name = e.target.value; PT.save(); } })),
       h('div', { style: { height: '10px' } }),
       h('label', { class: 'f' }, 'When'), PT.seg(PT.PHASES, r.phase, v => { r.phase = v; r.items = r.items.filter(i => PT.phaseOf(PT.stretchById(i) || {}) === v); PT.save(); drawPage(); }),
+      h('div', { style: { height: '12px' } }),
+      h('label', { class: 'f' }, 'Add automatically on days with'),
+      PT.chips(PT.TAGS, r.forTags = r.forTags || [], sel => { r.forTags = sel; PT.save(); }),
+      h('p', { class: 'small muted', style: { marginTop: 0 } }, 'e.g. tick Swimming for a swim routine. On a day with a swim and a back session, your Swim and Back routines are combined.'),
       h('h2', {}, 'Moves · ' + r.items.length),
       r.items.length ? r.items.map((sid, i) => { const st = PT.stretchById(sid); return st ? h('div', { class: 'card row between', style: { flexWrap: 'nowrap' } },
         h('div', {}, h('b', {}, st.name), h('div', { class: 'small muted' }, st.hold)),

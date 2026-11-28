@@ -317,3 +317,32 @@ html.light .macro-row input::placeholder{color:#a3a3a3}
 .qa-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 8px;color:var(--text);font-family:inherit;font-size:15px;cursor:pointer}
 .qa-opt small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .qa-ic{font-size:24px;width:34px;text-align:center}
+/* v3.1 calendar month, shifts week, sessions sport folders, goals */
+.seg+div{}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mhead{text-align:center;font-size:11px;font-weight:800;color:var(--muted);padding:4px 0}
+.mcell{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:62px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;overflow:hidden}
+.mcell b{font-size:14px}
+.mcell small{font-size:9.5px;color:var(--muted);text-align:center;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcell.out{opacity:.35}
+.mcell.is-today{border-color:var(--red);border-width:2px}
+.mcell.is-today b{color:var(--red2)}
+.mdots{display:flex;gap:3px;height:7px}
+.mdots i,.mkey i{display:inline-block;width:7px;height:7px;border-radius:50%}
+i.pl{background:var(--red)}i.ok{background:var(--ok)}i.miss{background:transparent;border:1.5px solid var(--red)}i.sh{background:var(--muted);border-radius:2px}
+.mkey{margin-top:10px}
+.shrow{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.shrow-d{width:40px;text-align:center;flex:none}.shrow-d small{display:block;color:var(--muted)}
+.shrow .chip{padding:6px 10px;font-size:13px;margin:0 4px 6px 0}
+.sport-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sport-tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;gap:2px;min-height:104px}
+.sport-tile:active{border-color:var(--red)}
+.sport-tile .sp-ic{font-size:28px}.sport-tile b{font-size:18px;font-weight:900}.sport-tile small{color:var(--muted);font-size:13px}
+.goal-card{border-left:4px solid var(--red)}
+.step.done .t{text-decoration:line-through;color:var(--muted)}
+.step-meta{margin:6px 0 0 40px}.step-meta:empty{display:none}
+.step .row{margin-left:40px}
+.why{border-left:4px solid var(--ok)}
+.why-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.why-row:last-child{border-bottom:0}
+.mgrid{margin-top:4px}.seg+.wk-nav{margin-top:14px}

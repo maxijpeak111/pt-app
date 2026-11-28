@@ -7,7 +7,7 @@ PT.views.sessions = function (parts) {
   if (parts[1]) return editor(parts[1]);
   const list = PT.state.sessions;
   return h('div', {},
-    PT.back('#/library', 'Library'),
+    PT.back('#/library', 'Sessions'),
     h('h1', {}, 'Session library'),
     h('p', { class: 'small muted', style: { marginTop: 0 } }, 'Build routines you repeat. On any day, tap Add exercises and open ★ Session library to drop a whole session in, or pick single exercises from the folders.'),
     h('a', { class: 'btn block', href: '#/sessions/new', style: { marginBottom: '14px' } }, '+ New session'),

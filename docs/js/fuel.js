@@ -386,7 +386,7 @@ PT.mealsView = () => mealsView();
 function mealsView() {
   const t = PT.state.settings.targets, mx = PT.maxGoals();
   const line = o => num(o.kcal) ? num(o.kcal) + ' kcal · P ' + num(o.p) + ' · C ' + num(o.c) + ' · F ' + num(o.f) : 'not set';
-  return h('div', {}, PT.back('#/library', 'Library'), h('h1', {}, 'Meal library'),
+  return h('div', {}, PT.back('#/more', 'More'), h('h1', {}, 'Meal library'),
     h('a', { class: 'card tap', href: '#/more/body' },
       h('div', { class: 'row between' }, h('b', {}, 'Daily macro goals'), h('span', { class: 'red' }, '›')),
       h('div', { class: 'small muted' }, 'Rest day: ' + line(t)), h('div', { class: 'small muted' }, 'Two-session day: ' + line(mx))),

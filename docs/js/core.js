@@ -229,6 +229,7 @@ PT.FOLDERS = [
 ];
 PT.KINDS = [['strength', 'Sets × reps × kg'], ['cardio', 'Distance + time'], ['laps', 'Sets × laps'], ['time', 'Time / rounds']];
 // Pool length in metres (a setting, 18 m to start with). Swims are logged in laps of this length.
+PT.STROKES = ['Front crawl', 'Breaststroke', 'Backstroke', 'Butterfly', 'Mixed', 'Drills'];
 PT.pool = () => +PT.state.settings.poolM || 18;
 PT.tagLabel = t => (PT.TAGS.find(x => x[0] === t) || [0, t])[1];
 PT.defaultTags = { strength: [], run: ['run', 'legs'], swim: ['swim', 'shoulders', 'back'], bike: ['bike', 'legs'], mma: ['mma', 'full'], other: [] };
@@ -243,7 +244,8 @@ PT.exText = ex => {
   if (ex.kind === 'time') return [+ex.rounds ? ex.rounds + ' rounds' : null, +ex.time ? PT.fmtDur(ex.time) + (+ex.rounds ? ' each' : '') : null].filter(Boolean).join(' × ') || '—';
   if (ex.kind === 'laps') {
     const st = +ex.sets || 1, l = +ex.laps;
-    return [l ? st + ' × ' + l + ' laps (' + st * l * PT.pool() + ' m)' : null, +ex.time ? PT.fmtDur(ex.time) : null].filter(Boolean).join(' · ') || '—';
+    const m = st * (l || 0) * PT.pool();
+    return [l ? st + ' × ' + l + ' laps (' + m + ' m)' : null, +ex.time ? PT.fmtDur(ex.time) : null, m && +ex.time ? PT.fmtDur(Math.round(ex.time / (m / 100))) + '/100m' : null, ex.stroke || null].filter(Boolean).join(' · ') || '—';
   }
   if (ex.kind === 'cardio') {
     const p = [];
@@ -299,7 +301,7 @@ const lerp = (a, b, t) => (+a || 0) + ((+b || 0) - (+a || 0)) * t;
 PT.sportOf = lib => lib ? (['run', 'swim', 'bike'].find(t => (lib.muscles || []).includes(t)) || '') : '';
 // Which sport a day's cardio entry is, worked out now (the exercise's folder today, else its name), so an exercise
 // saved outside the Run folder, like "Treadmill", still counts as a run.
-PT.APP_VERSION = 19;
+PT.APP_VERSION = 20;
 PT.isSwim = x => (x.muscles || []).includes('swim') || /swim|pool|front crawl|freestyle|breaststroke|backstroke/i.test(String(x.name || ''));
 PT.entrySport = en => {
   if (en.kind === 'laps') return 'swim';
@@ -440,6 +442,7 @@ PT.syncDayLog = date => {
     exercises: done.map(en => {
       const o = Object.assign({ exId: en.exId, name: en.name, kind: en.kind, unit: en.unit, sport: PT.entrySport(en) }, en.actual);
       if (en.kind === 'cardio' && +o.distance && +o.time) o.pace = Math.round(o.time / (o.unit === 'm' ? o.distance / 100 : o.distance));
+      if (en.kind === 'laps') { if (en.stroke) o.stroke = en.stroke; const m = (+o.sets || 1) * (+o.laps || 0) * PT.pool(); if (m && +o.time) o.pace = Math.round(o.time / (m / 100)); }
       return o;
     }) });
 };
