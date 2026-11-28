@@ -55,6 +55,22 @@ home-screen web app on an iPhone. **Long-term it becomes a public app for other 
   sessions matched to saved sessions by name (case-insensitive), skipped if already planned that day.
 - Plan days now have an `events` array: `{id, title, start, end, imported?}`.
 
+## v3 redesign (Nov 2026, in stages; influenced by the owner's Life Planner app but a SEPARATE app — no habits, no data shared)
+
+- Workflow: owner logs changes in chat → Claude edits `docs/`, pushes to `main` → owner refreshes. Never break `pt.v1` data:
+  only add fields with defaults, never rename/remove.
+- Tabs: Today · Calendar (`#/plan`) · Sessions (`#/library`) · Progress · More. Journal and Fuel live in More. Old routes still work.
+- `js/today.js`: Today screen (`PT.views.today`): painted coastal road-run header by sun phase (`PT.phase`, Manchester sun times)
+  → day quote (`PT.dayQuote`: built-in straight-talk lines matched to rest/hard/shift/easy day, every 3rd day one of the owner's
+  `state.quotes`) → training card with "✓ Done as planned" (fills actual from plan/target, completes the day) → Fuel left
+  (foldable) → Recovery cool-down (foldable, `PT.stretchBlock`). ＋ button (`PT.quickAdd`): day picker → Session / Meal / Recovery / Event.
+- Theme: `settings.theme` auto|light|dark; auto = `html.light` by day, dark after sunset (`PT.applyTheme`). Light overrides in style.css.
+- Owner's choices still to build: Calendar week/month/day views; Sessions tab opening on sport folders (Strength · Run · Swim · MMA · Recovery);
+  goals on Progress first, goal ladder with text steps + optional attached session placed in the calendar (training blocks later);
+  owner's own recovery list with stretch sets tied to session types (combined when sessions are stacked); swims in laps (18 m pool)
+  with stroke + pace; shifts typed in this app; "Save + next week" planning; Claude auto-updates (updates.json, applied on refresh
+  with a safety copy first); goal "why" line on Today.
+
 ## Status
 
 All planned features are built: session builder and merge, weekly planner with shifts, intensity slider,

@@ -118,6 +118,11 @@ PT.moreViews.settings = function () {
   };
   upd();
   return h('div', {}, PT.back('#/more', 'More'), h('h1', {}, 'Settings'),
+    h('h2', {}, 'Look'),
+    h('div', { class: 'card' },
+      PT.field('Theme', PT.seg([['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], s.theme || 'auto', v => { s.theme = v; PT.save(); PT.applyTheme(); })),
+      h('p', { class: 'small muted' }, 'Auto = light in the day, dark from sunset (Manchester sun times).'),
+      PT.field('Your name (for the greeting on Today)', h('input', { value: s.name || '', placeholder: 'Optional', onchange: e => { s.name = e.target.value.trim(); PT.save(); } }))),
     h('h2', {}, 'Intensity range'),
     h('div', { class: 'card' },
       h('p', { class: 'small muted', style: { marginTop: 0 } }, 'Your session as written is the base (100%). Intensity 1 uses your minimum, 10 uses your maximum, and the steps between are even. This scales weights, distances and times.'),

@@ -8,9 +8,10 @@ PT.views.more = function (parts) {
   const v = parts[1] && PT.moreViews[parts[1]];
   if (v) return v(parts);
   const groups = [
+    ['Fuel', [['#/fuel', 'Fuel today'], ['#/library/meals', 'Meals & foods'], ['#/more/body', 'Body & macro goals']]],
     ['Plan', [['#/more/regular', 'Regular schedule'], ['#/more/goals', 'Goals']]],
-    ['Body', [['#/more/body', 'Body & macros'], ['#/more/photos', 'Progress photos'], ['#/more/sleep', 'Sleep']]],
-    ['Mind', [['#/more/journal', 'Journal log'], ['#/more/mind', 'Meditation'], ['#/more/code', 'Your code (motivation)']]],
+    ['Body', [['#/more/photos', 'Progress photos'], ['#/more/sleep', 'Sleep']]],
+    ['Mind', [['#/journal', 'Journal'], ['#/more/journal', 'Journal log'], ['#/more/mind', 'Meditation'], ['#/more/code', 'Your code (motivation and quotes)']]],
     ['App', [['#/more/settings', 'Settings & backup']]]];
   return h('div', {}, h('h1', {}, 'More'), groups.map(([g, items]) => [h('h2', {}, g), h('div', { class: 'menu' }, items.map(([href, l]) => h('a', { href }, l, h('span', {}, '›'))))]));
 };

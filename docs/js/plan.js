@@ -10,6 +10,8 @@ function ensureDay(date) {
   return p[date];
 }
 PT.ensureDay = ensureDay;
+PT.addExercises = (date, redraw) => addExercises(date, redraw);
+PT.eventSheet = date => eventSheet(date);
 // Folders (muscles / sports) of everything on a day, used to match stretches.
 PT.dayTags = date => {
   const tags = new Set();
@@ -31,16 +33,13 @@ function weekView() {
   const label = anchor === thisWs ? 'This week' : anchor === PT.addDays(thisWs, 7) ? 'Next week' : anchor === PT.addDays(thisWs, -7) ? 'Last week' : 'Week of ' + PT.niceDate(anchor);
   const move = n => { anchor = PT.addDays(anchor, n); PT.render(); };
   return h('div', {},
-    h('h1', {}, 'Plan'),
-    todayHero(today),
-    PT.backupNudge ? PT.backupNudge() : null,
+    h('h1', {}, 'Calendar'),
     PT.photoNudge ? PT.photoNudge() : null,
-    q ? h('div', { class: 'quote' }, '“' + q.text + '”', q.by ? h('small', {}, q.by) : null) : null,
     h('div', { class: 'wk-nav' },
       h('button', { class: 'icon-btn', 'aria-label': 'Previous week', onclick: () => move(-7) }, PT.icon('left')),
       h('div', { class: 'wk-title' }, h('b', {}, label), h('div', { class: 'small' }, planned ? trained + ' of ' + planned + ' training days done' : 'Nothing planned yet')),
       h('button', { class: 'icon-btn', 'aria-label': 'Next week', onclick: () => move(7) }, PT.icon('right'))),
-    h('div', { class: 'wrows' }, days.filter(d => d !== today).map(weekRow)),
+    h('div', { class: 'wrows' }, days.map(weekRow)),
     PT.weeklyCard ? PT.weeklyCard(anchor) : null,
     h('div', { class: 'wk-tools' },
       anchor !== thisWs ? h('button', { class: 'btn ghost small', onclick: () => { anchor = thisWs; PT.render(); } }, 'Back to this week') : null,
@@ -79,7 +78,7 @@ function weekRow(date) {
   const completed = PT.dayCompleted(date), past = date < PT.today();
   const ag = PT.dayAgenda(date).filter(x => !x.suggested), rems = PT.remindersFor(date);
   const sub = [day.shift ? PT.shiftText(day.shift).replace(' shift', '') : 'Day off', planLine(date), ag.length ? ag.length + ' in calendar' : ''].filter(Boolean).join(' · ');
-  return h('a', { class: 'wrow' + (exs.length ? '' : ' rest'), href: '#/plan/' + date },
+  return h('a', { class: 'wrow' + (exs.length ? '' : ' rest') + (date === PT.today() ? ' is-today' : ''), href: '#/plan/' + date },
     h('div', { class: 'wrow-date' }, h('small', {}, PT.dayName(date).toUpperCase()), h('b', {}, PT.parse(date).getDate())),
     h('div', { class: 'wrow-main' },
       h('div', { class: 'wrow-title' }, title || 'Rest day'),
@@ -196,7 +195,7 @@ function dayView(date) {
   const ringBox = h('div', {});
   const refreshRing = () => { const pr = PT.dayProgress(date); PT.fill(ringBox, pr.total ? PT.ring(completed ? pr.total : pr.done, pr.total, 92) : null); };
   refreshRing();
-  const root = h('div', {}, PT.back('#/plan', 'Week'),
+  const root = h('div', {}, PT.back(date === PT.today() ? '#/today' : '#/plan', date === PT.today() ? 'Today' : 'Calendar'),
     h('div', { class: 'day-hero' },
       h('div', { class: 'grow' },
         h('div', { class: 'eyebrow' + (completed ? ' ok' : isToday ? '' : ' muted') }, eyebrow),
