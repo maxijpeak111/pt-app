@@ -49,9 +49,15 @@ PT.stretchList = (date, tags, phase, withPicked) => {
   });
   if (!exs.length) tags.forEach(t => openTags.add(t)); // e.g. areas picked by hand
   // your own routines set to "add automatically on days with" any of today's folders (e.g. Swim, Back) — several combine
+  // routines attached to a saved session that is on this day
+  const sessIds = new Set(exs.map(en => en.fromSession).filter(Boolean));
+  const attached = new Set(PT.state.sessions.filter(x => sessIds.has(x.id)).flatMap(x => x.routineIds || []));
+  const pre = [], addPre = id => { if (!pre.includes(id)) pre.push(id); };
+  (PT.state.routines || []).filter(r => attached.has(r.id) && (r.phase || 'after') === phase).forEach(r => r.items.forEach(addPre));
   const dayT = new Set(tags || []);
   (PT.state.routines || []).filter(r => (r.phase || 'after') === phase && (r.forTags || []).some(t => dayT.has(t)))
-    .forEach(r => r.items.forEach(id => { if (!linkedIds.includes(id)) linkedIds.unshift(id); }));
+    .forEach(r => r.items.forEach(addPre));
+  linkedIds.splice(0, 0, ...pre.filter(id => !linkedIds.includes(id)));
   const linked = linkedIds.map(PT.stretchById).filter(Boolean);
   const fixed = [...picked, ...linked.filter(x => !picked.some(p => p.id === x.id))];
   const pickedIds = new Set(picked.map(x => x.id)), fixedIds = new Set(fixed.map(x => x.id));

@@ -244,6 +244,11 @@ function editor(id) {
       }, { skipId: draft.id }) }, '+ Add from folders'),
       h('h2', {}, draft.exercises.length ? 'Exercises · ' + draft.exercises.length : 'Exercises'),
       draft.exercises.length ? draft.exercises.map(exCard) : h('div', { class: 'empty' }, 'Open the folders and stack what you want, e.g. Strength › Chest then Cardio › Swim. You can also add a whole saved session.'),
+      h('h2', {}, 'Recovery with this session'),
+      PT.state.routines.length ? h('div', {},
+        h('p', { class: 'small muted', style: { marginTop: 0 } }, 'Routines from your recovery list that come with this session. When you put it on a day they are added to that day\'s warm-up / cool-down (combined with any other session that day).'),
+        PT.chips(PT.state.routines.map(r => [r.id, (r.name || 'Untitled') + ' · ' + (r.phase === 'before' ? 'before' : 'after')]), draft.routineIds = draft.routineIds || [], sel => { draft.routineIds = sel; }))
+        : h('p', { class: 'small muted', style: { marginTop: 0 } }, 'Make routines in Sessions → Recovery, then attach them here.'),
       gap(18),
       h('button', { class: 'btn block', onclick: save }, 'Save session'),
       existing ? h('div', { class: 'row', style: { marginTop: '10px' } },
