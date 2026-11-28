@@ -9,7 +9,7 @@ PT.views.more = function (parts) {
   if (v) return v(parts);
   const groups = [
     ['Fuel', [['#/fuel', 'Fuel today'], ['#/library/meals', 'Meals & foods'], ['#/more/body', 'Body & macro goals']]],
-    ['Plan', [['#/more/regular', 'Regular schedule'], ['#/more/goals', 'Goals']]],
+    ['Plan', [['#/more/regular', 'Regular schedule'], ['#/progress', 'Training goals']]],
     ['Body', [['#/more/photos', 'Progress photos'], ['#/more/sleep', 'Sleep']]],
     ['Mind', [['#/journal', 'Journal'], ['#/more/journal', 'Journal log'], ['#/more/mind', 'Meditation'], ['#/more/code', 'Your code (motivation and quotes)']]],
     ['App', [['#/more/settings', 'Settings & backup']]]];

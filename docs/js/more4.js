@@ -235,7 +235,8 @@ PT.moreViews.journal = function () {
 /* ---------- goals folder ----------
    state.goalAreas = [{ id, title, intro, current, items: [{ id, text, done }], later }] */
 const goalOpen = {};
-PT.moreViews.goals = function () {
+PT.moreViews.goals = function () { location.replace('#/progress'); return h('div', {}); };
+PT.moreViews.goalAreasOld = function () {
   const areas = PT.state.goalAreas = PT.state.goalAreas || [];
   if (!areas.length) ['Athletic goals', 'Financial goals', 'Life goals'].forEach(t => areas.push({ id: PT.uid(), title: t, intro: '', current: '', items: [], later: '' }));
   const area = a => {

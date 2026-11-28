@@ -346,3 +346,4 @@ i.pl{background:var(--red)}i.ok{background:var(--ok)}i.miss{background:transpare
 .why-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .why-row:last-child{border-bottom:0}
 .mgrid{margin-top:4px}.seg+.wk-nav{margin-top:14px}
+.step .row{flex-wrap:nowrap}.step .row .btn.small{padding:8px 10px}

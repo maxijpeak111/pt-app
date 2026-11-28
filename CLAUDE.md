@@ -72,6 +72,7 @@ home-screen web app on an iPhone. **Long-term it becomes a public app for other 
 - Swims: laps entries have `en.stroke` (`PT.STROKES`); pace /100m from sets × laps × pool (`settings.poolM`, 18 m); both go into logs.
 - Saved sessions can carry `routineIds` (recovery routines); days holding that session (`en.fromSession`) get them first.
 - Recovery routines: `routine.forTags` = folders that auto-add the routine on days containing them; several combine (`PT.stretchList`).
+- Goals are TRAINING ONLY (owner: no money/life goals here): `PT.trainingArea()` picks the Athletic/Training area (`state.trainingAreaId`), other areas stay saved but hidden; More → Goals redirects to Progress. Owner adds goals himself as simple names ("Complete a marathon") with simple steps.
 - Goals (`js/goals.js`): items in `state.goalAreas[].items` now have `steps: [{id,title,done,sessionId?,date?}]`. Progress opens with
   goals (`PT.goalsBlock`), goal page `#/progress/goal/<id>` (add/edit/reorder steps, "Place in calendar" puts the step's session
   — or an event — on a day tagged `goalId`/`stepId`). Today shows "Why today matters" (`PT.whyBlock`) for steps on that day.

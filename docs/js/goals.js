@@ -7,7 +7,16 @@
 const PT = window.PT, h = PT.h;
 const gap = px => h('div', { style: { height: px + 'px' } });
 
-const allGoals = () => (PT.state.goalAreas || []).flatMap(a => (a.items || []).map(it => ({ area: a, it })));
+// This app only holds TRAINING goals: one area (an existing "Athletic"/"Training" one, else a new "Training goals").
+// Other areas (money, life…) from older versions stay saved but are hidden.
+PT.trainingArea = () => {
+  const st = PT.state; st.goalAreas = st.goalAreas || [];
+  let a = st.goalAreas.find(x => x.id === st.trainingAreaId) || st.goalAreas.find(x => /athlet|training|sport|fitness/i.test(x.title));
+  if (!a) { a = { id: PT.uid(), title: 'Training goals', intro: '', current: '', items: [], later: '' }; st.goalAreas.push(a); }
+  if (st.trainingAreaId !== a.id) { st.trainingAreaId = a.id; PT.save(); }
+  return a;
+};
+const allGoals = () => { const a = PT.trainingArea(); return (a.items || []).map(it => ({ area: a, it })); };
 const findGoal = id => allGoals().find(g => g.it.id === id);
 PT.goalPct = it => {
   const st = it.steps || [];
@@ -22,32 +31,27 @@ const nextStep = it => (it.steps || []).find(x => !x.done);
 function goalCard({ area, it }) {
   const pct = PT.goalPct(it), nx = nextStep(it), st = it.steps || [];
   return h('a', { class: 'card tap goal-card', href: '#/progress/goal/' + it.id },
-    h('div', { class: 'small muted', style: { fontWeight: 700 } }, area.title),
     h('div', { class: 'row between', style: { flexWrap: 'nowrap' } }, h('b', { style: { fontSize: '17px' } }, it.text), pct != null ? h('b', { class: 'red' }, pct + '%') : h('span', { class: 'red' }, '›')),
     pct != null ? h('div', { class: 'bar' + (pct >= 100 ? ' ok' : '') }, h('i', { style: { width: pct + '%' } })) : null,
     h('div', { class: 'small muted' }, st.length ? (nx ? 'Next: ' + nx.title + (nx.date ? ' · ' + PT.niceDate(nx.date) : '') : 'All ' + st.length + ' steps done') : 'No steps yet · tap to add'));
 }
 PT.goalsBlock = () => {
-  const list = allGoals().filter(g => !g.it.done);
+  const all = allGoals(), list = all.filter(g => !g.it.done), reached = all.filter(g => g.it.done);
   return h('div', {},
-    h('h2', {}, 'Goals'),
-    list.length ? list.map(goalCard) : h('div', { class: 'empty' }, 'No goals yet.'),
-    h('div', { class: 'row' },
-      h('button', { class: 'btn ghost small grow', onclick: newGoal }, '+ New goal'),
-      h('a', { class: 'btn ghost small grow', href: '#/more/goals' }, 'Goal areas ›')));
+    h('h2', {}, 'Training goals'),
+    list.length ? list.map(goalCard) : h('div', { class: 'empty' }, 'Add a training goal, e.g. "Complete a marathon", then add simple steps under it.'),
+    h('button', { class: 'btn ghost block', onclick: newGoal }, '+ New goal'),
+    reached.length ? h('div', { class: 'small muted', style: { marginTop: '8px' } }, 'Reached: ' + reached.map(g => g.it.text).join(' · ')) : null);
 };
 function newGoal() {
-  const areas = PT.state.goalAreas = PT.state.goalAreas || [];
-  if (!areas.length) areas.push({ id: PT.uid(), title: 'Athletic goals', intro: '', current: '', items: [], later: '' });
-  const d = { text: '', area: areas[0].id };
-  const sh = PT.sheet('New goal', h('div', {},
-    PT.field('Goal', h('input', { placeholder: 'e.g. Run a marathon', oninput: e => d.text = e.target.value })), gap(8),
-    PT.field('Area', h('select', { onchange: e => d.area = e.target.value }, areas.map(a => h('option', { value: a.id }, a.title)))), gap(12),
+  const d = { text: '' };
+  const sh = PT.sheet('New training goal', h('div', {},
+    PT.field('Goal', h('input', { placeholder: 'e.g. Complete a marathon', oninput: e => d.text = e.target.value })), gap(12),
     h('button', { class: 'btn block', onclick: () => {
       if (!d.text.trim()) { PT.toast('Name the goal'); return; }
       const it = { id: PT.uid(), text: d.text.trim(), done: false, steps: [] };
-      areas.find(a => a.id === d.area).items.push(it); PT.save(); sh.close(); location.hash = '#/progress/goal/' + it.id;
-    } }, 'Create goal')));
+      PT.trainingArea().items.push(it); PT.save(); sh.close(); location.hash = '#/progress/goal/' + it.id;
+    } }, 'Add goal')));
 }
 
 /* ----- goal page ----- */
@@ -72,7 +76,6 @@ function goalPage(id) {
         h('button', { class: 'btn ghost small', 'aria-label': 'Move down', onclick: () => { if (i < it.steps.length - 1) { [it.steps[i + 1], it.steps[i]] = [it.steps[i], it.steps[i + 1]]; PT.save(); PT.render(); } } }, '↓')));
   };
   return h('div', {}, PT.back('#/progress', 'Progress'),
-    h('div', { class: 'small muted', style: { fontWeight: 700 } }, g.area.title),
     h('h1', {}, it.text),
     pct != null ? h('div', {}, h('div', { class: 'row between small' }, h('span', { class: 'muted' }, it.steps.length ? it.steps.filter(x => x.done).length + ' of ' + it.steps.length + ' steps' : (+tg.now) + ' of ' + (+tg.target) + ' ' + (tg.unit || '')), h('b', {}, pct + '%')),
       h('div', { class: 'bar' + (pct >= 100 ? ' ok' : '') }, h('i', { style: { width: pct + '%' } }))) : null,
@@ -83,7 +86,14 @@ function goalPage(id) {
     gap(14),
     h('div', { class: 'row' },
       h('button', { class: 'btn ghost small grow', onclick: () => { it.done = !it.done; PT.save(); PT.toast(it.done ? 'Goal reached 🎉' : 'Goal reopened'); PT.render(); } }, it.done ? 'Reopen goal' : 'Mark goal reached'),
-      h('a', { class: 'btn ghost small grow', href: '#/more/goals' }, 'Details & number target ›')));
+      h('button', { class: 'btn ghost small grow', onclick: () => {
+        const d = { t: it.text };
+        const sh = PT.sheet('Rename goal', h('div', {}, h('input', { value: it.text, oninput: e => d.t = e.target.value }), gap(10),
+          h('button', { class: 'btn block', onclick: () => { if (d.t.trim()) { it.text = d.t.trim(); PT.save(); } sh.close(); PT.render(); } }, 'Save')));
+      } }, 'Rename')),
+    h('button', { class: 'btn danger block', style: { marginTop: '8px' }, onclick: () => PT.confirm('Delete "' + it.text + '" and its steps?', 'Delete', () => {
+      g.area.items = g.area.items.filter(x => x.id !== it.id); PT.save(); location.hash = '#/progress';
+    }) }, 'Delete goal'));
 }
 function stepForm(it, s) {
   const d = s ? Object.assign({}, s) : { id: PT.uid(), title: '', done: false, sessionId: '' };
