@@ -114,7 +114,7 @@ PT.views.today = function () {
         h('div', { class: 'tc-title' }, PT.dayTitle(date) || 'Rest day')),
       exs.length ? h('span', { class: 'lvl' }, 'Level ' + PT.dayLevel(date)) : null),
     exs.length ? h('div', { class: 'tc-list' }, exs.map(en => h('a', { class: 'tc-row' + (PT.hasActual(en) ? ' done' : ''), href: '#/plan/' + date },
-      h('span', {}, PT.hasActual(en) ? h('span', { class: 'ok' }, '✓ ') : null, en.name), h('span', { class: 'muted' }, amtOf(en))))) :
+      h('span', {}, PT.hasActual(en) ? h('span', { class: 'ok' }, '✓ ') : null, en.name, en.note ? h('span', { class: 'tc-note' }, en.note) : null), h('span', { class: 'muted' }, amtOf(en))))) :
       h('p', { class: 'small muted' }, 'Nothing planned. Rest, stretch, or add a session.'),
     exs.length && !done ? h('button', { class: 'btn block', onclick: () => doneAsPlanned(date) }, '✓ Done as planned') : null,
     h('div', { class: 'row', style: { marginTop: '8px' } },

@@ -301,7 +301,7 @@ const lerp = (a, b, t) => (+a || 0) + ((+b || 0) - (+a || 0)) * t;
 PT.sportOf = lib => lib ? (['run', 'swim', 'bike'].find(t => (lib.muscles || []).includes(t)) || '') : '';
 // Which sport a day's cardio entry is, worked out now (the exercise's folder today, else its name), so an exercise
 // saved outside the Run folder, like "Treadmill", still counts as a run.
-PT.APP_VERSION = 20;
+PT.APP_VERSION = 21;
 PT.isSwim = x => (x.muscles || []).includes('swim') || /swim|pool|front crawl|freestyle|breaststroke|backstroke/i.test(String(x.name || ''));
 PT.entrySport = en => {
   if (en.kind === 'laps') return 'swim';
@@ -378,6 +378,7 @@ PT.makeEntry = (x, extra) => {
   const base = pickFields(x, kind);
   if (!PT.hasRange(lib) && Object.values(base).some(v => +v)) en.base = base;
   if (x.plan) en.plan = pickFields(x.plan, kind);
+  if (x.notes || x.note) en.note = String(x.notes || x.note); // v21: notes/cues carried from the session onto the day
   return Object.assign(en, extra || {});
 };
 // The most recent earlier time you logged this exercise: { date, ex } or null.

@@ -5,7 +5,11 @@
    Format: { "updates": [ { "id": "unique", "title": "…", "data": {
      sessions, exercises, customStretches, routines, foods, meals, quotes,
      goalAreas: [{ id, title, items: [{ id, text, detail, steps: [{ id, title, sessionId }] }] }],
-     goalSteps: [{ goalId | goalMatch (title regex), steps: [...] }] } } ] } */
+     goalSteps: [{ goalId | goalMatch (title regex), steps: [...] }],
+     plan: [{ date, note, sessions: [{ name, set: { "<exercise name>": { sets, reps, kg, laps, time, distance, rounds, notes } } }] }] } } ] }
+   plan (v21): puts saved sessions (matched by name) onto dates, with the planned amounts written in and each exercise's
+   notes underneath. A session already on that day is skipped; a day note is only added if it isn't there yet. Your
+   own sessions, logs and notes are never touched, and you can move or delete anything it placed. */
 (function () {
 'use strict';
 const PT = window.PT;
@@ -32,6 +36,22 @@ function apply(u) {
       if (!g.detail && it.detail) g.detail = it.detail;
       g.steps = g.steps || []; addNew(g.steps, (it.steps || []).map(s => Object.assign({ done: false }, s)));
     });
+  });
+  (d.plan || []).forEach(pd => {
+    if (!pd || !/^\d{4}-\d{2}-\d{2}$/.test(String(pd.date || ''))) return;
+    const day = PT.ensureDay(pd.date); day.exs = day.exs || [];
+    (pd.sessions || []).forEach(ps => {
+      const nm = String(typeof ps === 'string' ? ps : ps.name || '').trim().toLowerCase();
+      const s = st.sessions.find(x => String(x.name || '').trim().toLowerCase() === nm); if (!s) return;
+      if (day.exs.some(en => en.fromSession === s.id)) return;
+      const set = (ps && ps.set) || {};
+      s.exercises.forEach(e => {
+        const o = Object.assign({}, e, set[e.name] || {});
+        const en = PT.makeEntry(Object.assign({}, o, { plan: o }), { fromSession: s.id, fromUpdate: u.id });
+        day.exs.push(en);
+      });
+    });
+    if (pd.note && !(day.note || '').includes(pd.note)) day.note = day.note ? pd.note + '\n' + day.note : pd.note;
   });
   (d.goalSteps || []).forEach(gs => {
     const rx = gs.goalMatch ? new RegExp(gs.goalMatch, 'i') : null;

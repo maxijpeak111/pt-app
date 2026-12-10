@@ -1,1 +1,1751 @@
-{ "updates": [] }
+{
+ "updates": [
+  {
+   "id": "2026-12-10-triathlon-jan-2027",
+   "title": "Triathlon plan: January sessions + calendar",
+   "data": {
+    "exercises": [
+     {
+      "name": "Dumbbell shoulder press",
+      "muscles": [
+       "shoulders",
+       "arms"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "Dumbbell chest press",
+      "muscles": [
+       "chest",
+       "arms"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "Pec deck",
+      "muscles": [
+       "chest"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "T-bar row",
+      "muscles": [
+       "back"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "Rear-delt fly",
+      "muscles": [
+       "shoulders",
+       "back"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "Face pull",
+      "muscles": [
+       "shoulders",
+       "back"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "Hammer curl",
+      "muscles": [
+       "arms"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "Leg extension",
+      "muscles": [
+       "legs"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "Hamstring curl",
+      "muscles": [
+       "legs"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "Lunges / split squats",
+      "muscles": [
+       "legs"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "Dumbbell / barbell row",
+      "muscles": [
+       "back"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "Sit-ups",
+      "muscles": [
+       "core"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "Leg raises",
+      "muscles": [
+       "core"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     },
+     {
+      "name": "Russian twists",
+      "muscles": [
+       "core"
+      ],
+      "kind": "strength",
+      "unit": "",
+      "notes": "",
+      "link": ""
+     }
+    ],
+    "sessions": [
+     {
+      "name": "Push A — bench",
+      "type": "strength",
+      "tags": [
+       "chest",
+       "shoulders",
+       "arms",
+       "core"
+      ],
+      "notes": "Main lift: bench. The next Push is B. 4–6 exercises, 45–60 min.",
+      "exercises": [
+       {
+        "name": "Bench press",
+        "kind": "strength",
+        "sets": 4,
+        "reps": 8,
+        "kg": 72.5,
+        "notes": "1 heavy top set of 5–6 (RPE 8), then 3 x 8–10 (RPE 7). Start 72.5–75kg.",
+        "id": "tri27-push-a-bench-1",
+        "level": 7
+       },
+       {
+        "name": "Dumbbell shoulder press",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 10,
+        "kg": 17.5,
+        "notes": "3 x 8–10 · 17.5–20kg each",
+        "id": "tri27-push-a-bench-2",
+        "level": 7
+       },
+       {
+        "name": "Chest accessory (your choice)",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 12,
+        "kg": "",
+        "notes": "Slot: pec deck, push-ups or your pick · 3 x 10–12",
+        "id": "tri27-push-a-bench-3",
+        "level": 7
+       },
+       {
+        "name": "Lateral raise",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 15,
+        "kg": "",
+        "notes": "3 x 12–15",
+        "id": "tri27-push-a-bench-4",
+        "level": 7
+       },
+       {
+        "name": "Triceps accessory (your choice)",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 12,
+        "kg": "",
+        "notes": "Slot: pushdown, extension or dips · 3 x 10–12",
+        "id": "tri27-push-a-bench-5",
+        "level": 7
+       },
+       {
+        "name": "Core block",
+        "kind": "time",
+        "rounds": 3,
+        "time": 0,
+        "notes": "2–3 rounds: plank 30–45s · sit-ups x 15 · leg raises x 10–12 · Russian twists x 20",
+        "id": "tri27-weak-point-4",
+        "level": 7
+       }
+      ],
+      "id": "tri27-push-a-bench"
+     },
+     {
+      "name": "Push B — dumbbell press",
+      "type": "strength",
+      "tags": [
+       "chest",
+       "shoulders",
+       "arms"
+      ],
+      "notes": "Main lift: dumbbell chest press. The next Push is A.",
+      "exercises": [
+       {
+        "name": "Dumbbell chest press",
+        "kind": "strength",
+        "sets": 4,
+        "reps": 8,
+        "kg": "",
+        "notes": "Flat or incline · 1 heavy top set of 6–8, then 3 x 8–10",
+        "id": "tri27-push-b-dumbbell-press-1",
+        "level": 7
+       },
+       {
+        "name": "Shoulder press (your choice)",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 10,
+        "kg": "",
+        "notes": "Slot: machine, barbell, Arnold… · 3 x 8–10",
+        "id": "tri27-push-b-dumbbell-press-2",
+        "level": 7
+       },
+       {
+        "name": "Pec deck",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 12,
+        "kg": "",
+        "notes": "",
+        "id": "tri27-push-b-dumbbell-press-3",
+        "level": 7
+       },
+       {
+        "name": "Lateral raise",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 15,
+        "kg": "",
+        "notes": "Or another raise · 3 x 12–15",
+        "id": "tri27-push-b-dumbbell-press-4",
+        "level": 7
+       },
+       {
+        "name": "Triceps accessory (your choice)",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 12,
+        "kg": "",
+        "notes": "Slot: dips, pushdown or extension · 3 x 10–12",
+        "id": "tri27-push-b-dumbbell-press-5",
+        "level": 7
+       }
+      ],
+      "id": "tri27-push-b-dumbbell-press"
+     },
+     {
+      "name": "Pull A — pull-ups",
+      "type": "strength",
+      "tags": [
+       "back",
+       "arms",
+       "shoulders"
+      ],
+      "notes": "Main lift: pull-ups. The next Pull is B.",
+      "exercises": [
+       {
+        "name": "Pull-up",
+        "kind": "strength",
+        "sets": 4,
+        "reps": 5,
+        "kg": "",
+        "notes": "4 x max (about 5 now). Aim 4 x 8 by March, then add weight",
+        "id": "tri27-pull-a-pull-ups-1",
+        "level": 7
+       },
+       {
+        "name": "T-bar row",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 10,
+        "kg": "",
+        "notes": "3 x 8–10",
+        "id": "tri27-pull-a-pull-ups-2",
+        "level": 7
+       },
+       {
+        "name": "Lat pulldown",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 12,
+        "kg": 47.5,
+        "notes": "Change the grip each time · 47.5–50kg · 3 x 10–12",
+        "id": "tri27-pull-a-pull-ups-3",
+        "level": 7
+       },
+       {
+        "name": "Rear-delt fly",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 15,
+        "kg": "",
+        "notes": "3 x 12–15",
+        "id": "tri27-pull-a-pull-ups-4",
+        "level": 7
+       },
+       {
+        "name": "Biceps curl",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 10,
+        "kg": 10,
+        "notes": "10kg each → 12.5kg once 3 x 10 is clean",
+        "id": "tri27-pull-a-pull-ups-5",
+        "level": 7
+       }
+      ],
+      "id": "tri27-pull-a-pull-ups"
+     },
+     {
+      "name": "Pull B — lat pulldown",
+      "type": "strength",
+      "tags": [
+       "back",
+       "arms",
+       "shoulders"
+      ],
+      "notes": "Main lift: heavy lat pulldown. The next Pull is A.",
+      "exercises": [
+       {
+        "name": "Lat pulldown",
+        "kind": "strength",
+        "sets": 4,
+        "reps": 8,
+        "kg": 50,
+        "notes": "Heavy: 1 top set of 6–8, then 3 x 8–10 · grip variation",
+        "id": "tri27-pull-b-lat-pulldown-1",
+        "level": 7
+       },
+       {
+        "name": "Dumbbell / barbell row",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 10,
+        "kg": "",
+        "notes": "3 x 8–10",
+        "id": "tri27-pull-b-lat-pulldown-2",
+        "level": 7
+       },
+       {
+        "name": "Pull-up",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 5,
+        "kg": "",
+        "notes": "Volume: 3 x max",
+        "id": "tri27-pull-b-lat-pulldown-3",
+        "level": 7
+       },
+       {
+        "name": "Face pull",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 15,
+        "kg": "",
+        "notes": "",
+        "id": "tri27-pull-b-lat-pulldown-4",
+        "level": 7
+       },
+       {
+        "name": "Hammer curl",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 12,
+        "kg": 10,
+        "notes": "3 x 10–12",
+        "id": "tri27-pull-b-lat-pulldown-5",
+        "level": 7
+       }
+      ],
+      "id": "tri27-pull-b-lat-pulldown"
+     },
+     {
+      "name": "Legs A — squat",
+      "type": "strength",
+      "tags": [
+       "legs",
+       "core"
+      ],
+      "notes": "Main lift: squat (a weak point: technique first). Legs alternates A/B each week.",
+      "exercises": [
+       {
+        "name": "Back squat",
+        "kind": "strength",
+        "sets": 4,
+        "reps": 8,
+        "kg": "",
+        "notes": "Start light, technique first · 4 x 6–8, last set heaviest",
+        "id": "tri27-legs-a-squat-1",
+        "level": 7
+       },
+       {
+        "name": "Lunges / split squats",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 8,
+        "kg": "",
+        "notes": "8 each leg",
+        "id": "tri27-legs-a-squat-2",
+        "level": 7
+       },
+       {
+        "name": "Hamstring curl",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 12,
+        "kg": "",
+        "notes": "3 x 10–12",
+        "id": "tri27-legs-a-squat-3",
+        "level": 7
+       },
+       {
+        "name": "Calf raise",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 15,
+        "kg": "",
+        "notes": "3 x 12–15",
+        "id": "tri27-legs-a-squat-4",
+        "level": 7
+       },
+       {
+        "name": "Core (2 of your 4)",
+        "kind": "time",
+        "rounds": 2,
+        "time": 0,
+        "notes": "2 of: sit-ups · plank · leg raises · Russian twists",
+        "id": "tri27-legs-a-squat-5",
+        "level": 7
+       }
+      ],
+      "id": "tri27-legs-a-squat"
+     },
+     {
+      "name": "Legs B — leg press",
+      "type": "strength",
+      "tags": [
+       "legs"
+      ],
+      "notes": "Main lift: leg press. Legs alternates A/B each week.",
+      "exercises": [
+       {
+        "name": "Leg press",
+        "kind": "strength",
+        "sets": 4,
+        "reps": 12,
+        "kg": "",
+        "notes": "1 heavy top set of 8, then 3 x 10–12",
+        "id": "tri27-legs-b-leg-press-1",
+        "level": 7
+       },
+       {
+        "name": "Leg extension",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 12,
+        "kg": "",
+        "notes": "",
+        "id": "tri27-legs-b-leg-press-2",
+        "level": 7
+       },
+       {
+        "name": "Hamstring curl",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 12,
+        "kg": "",
+        "notes": "3 x 10–12",
+        "id": "tri27-legs-b-leg-press-3",
+        "level": 7
+       },
+       {
+        "name": "Lunges / split squats",
+        "kind": "strength",
+        "sets": 2,
+        "reps": 10,
+        "kg": "",
+        "notes": "10 each leg",
+        "id": "tri27-legs-b-leg-press-4",
+        "level": 7
+       },
+       {
+        "name": "Calf raise",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 15,
+        "kg": "",
+        "notes": "3 x 12–15",
+        "id": "tri27-legs-b-leg-press-5",
+        "level": 7
+       }
+      ],
+      "id": "tri27-legs-b-leg-press"
+     },
+     {
+      "name": "Weak point",
+      "type": "strength",
+      "tags": [
+       "full",
+       "core"
+      ],
+      "notes": "Catch a weaker part up. Pick it on your weekly planning: which lift or muscle is behind?",
+      "exercises": [
+       {
+        "name": "Weak point 1 (your choice)",
+        "kind": "strength",
+        "sets": 4,
+        "reps": 10,
+        "kg": "",
+        "notes": "The lift/muscle furthest behind · 4 x 8–12",
+        "id": "tri27-weak-point-1",
+        "level": 7
+       },
+       {
+        "name": "Weak point 2 (your choice)",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 10,
+        "kg": "",
+        "notes": "Second priority · 3 x 8–12",
+        "id": "tri27-weak-point-2",
+        "level": 7
+       },
+       {
+        "name": "Arms / shoulders (your choice)",
+        "kind": "strength",
+        "sets": 3,
+        "reps": 12,
+        "kg": "",
+        "notes": "Curls, raises, extensions, push-ups · 2–3 x 12–15",
+        "id": "tri27-weak-point-3",
+        "level": 7
+       },
+       {
+        "name": "Core block",
+        "kind": "time",
+        "rounds": 3,
+        "time": 0,
+        "notes": "2–3 rounds: plank 30–45s · sit-ups x 15 · leg raises x 10–12 · Russian twists x 20",
+        "id": "tri27-weak-point-4",
+        "level": 7
+       }
+      ],
+      "id": "tri27-weak-point"
+     },
+     {
+      "name": "Swim A — technique, 35–40 min",
+      "type": "swim",
+      "tags": [
+       "swim"
+      ],
+      "notes": "Technique swim. Drills are the ones you're learning and trying out.",
+      "exercises": [
+       {
+        "name": "Warm-up",
+        "kind": "laps",
+        "sets": 1,
+        "laps": 4,
+        "notes": "2 laps breaststroke + 2 easy front crawl or backstroke, then 10 bobs",
+        "id": "tri27-swim-a-technique-35-40-min-1",
+        "level": 7
+       },
+       {
+        "name": "Add drills",
+        "kind": "time",
+        "rounds": "",
+        "time": 900,
+        "notes": "Do the drills you're learning and trying out (~15 min)",
+        "id": "tri27-swim-a-technique-35-40-min-2",
+        "level": 7
+       },
+       {
+        "name": "Front crawl",
+        "kind": "laps",
+        "sets": 8,
+        "laps": 1,
+        "notes": "20–30s rest · breathe every 3 where you can",
+        "id": "tri27-swim-a-technique-35-40-min-3",
+        "level": 7
+       },
+       {
+        "name": "Breathing reset practice",
+        "kind": "laps",
+        "sets": 2,
+        "laps": 1,
+        "notes": "Half a lap, rushed breath, then reset: roll on your back → 3 slow breaths, out longer than in → every 2 → every 3",
+        "id": "tri27-swim-a-technique-35-40-min-4",
+        "level": 7
+       },
+       {
+        "name": "Cool-down",
+        "kind": "laps",
+        "sets": 1,
+        "laps": 2,
+        "notes": "Easy backstroke",
+        "id": "tri27-swim-a-technique-35-40-min-5",
+        "level": 7
+       }
+      ],
+      "id": "tri27-swim-a-technique-35-40-min"
+     },
+     {
+      "name": "Swim B — endurance, 35–40 min",
+      "type": "swim",
+      "tags": [
+       "swim"
+      ],
+      "notes": "Key swim of the week: turns technique into distance.",
+      "exercises": [
+       {
+        "name": "Warm-up",
+        "kind": "laps",
+        "sets": 1,
+        "laps": 4,
+        "notes": "2 breaststroke + 2 easy front crawl, then 6 bobs",
+        "id": "tri27-swim-b-endurance-35-40-min-1",
+        "level": 7
+       },
+       {
+        "name": "Main set",
+        "kind": "laps",
+        "sets": 8,
+        "laps": 1,
+        "notes": "Easy, smooth. Rest until your breathing is calm",
+        "id": "tri27-swim-b-endurance-35-40-min-2",
+        "level": 7
+       },
+       {
+        "name": "Nonstop swim",
+        "kind": "laps",
+        "sets": 1,
+        "laps": 5,
+        "notes": "No standing or wall stops · up to 3 resets (log how many) · breathe every 2 or 3",
+        "id": "tri27-swim-b-endurance-35-40-min-3",
+        "level": 7
+       },
+       {
+        "name": "Cool-down",
+        "kind": "laps",
+        "sets": 1,
+        "laps": 2,
+        "notes": "Easy backstroke",
+        "id": "tri27-swim-b-endurance-35-40-min-4",
+        "level": 7
+       }
+      ],
+      "id": "tri27-swim-b-endurance-35-40-min"
+     },
+     {
+      "name": "Swim C — short, easy, 25 min",
+      "type": "swim",
+      "tags": [
+       "swim"
+      ],
+      "notes": "Job: calm breathing rhythm and breathing to your weaker side.",
+      "exercises": [
+       {
+        "name": "Warm-up",
+        "kind": "laps",
+        "sets": 1,
+        "laps": 2,
+        "notes": "Easy, then 10 bobs",
+        "id": "tri27-swim-c-short-easy-25-min-1",
+        "level": 7
+       },
+       {
+        "name": "Add drills",
+        "kind": "time",
+        "rounds": "",
+        "time": 900,
+        "notes": "Weak-side breathing and rhythm drills you're trying (~15 min)",
+        "id": "tri27-swim-c-short-easy-25-min-2",
+        "level": 7
+       },
+       {
+        "name": "Easy front crawl",
+        "kind": "laps",
+        "sets": 4,
+        "laps": 1,
+        "notes": "Relaxed, breathe to both sides",
+        "id": "tri27-swim-c-short-easy-25-min-3",
+        "level": 7
+       },
+       {
+        "name": "Cool-down",
+        "kind": "laps",
+        "sets": 1,
+        "laps": 2,
+        "notes": "Easy, any stroke",
+        "id": "tri27-swim-c-short-easy-25-min-4",
+        "level": 7
+       }
+      ],
+      "id": "tri27-swim-c-short-easy-25-min"
+     },
+     {
+      "name": "Easy run",
+      "type": "run",
+      "tags": [
+       "run"
+      ],
+      "notes": "Easy 6:15–6:45/km (resets after the 5K test).",
+      "exercises": [
+       {
+        "name": "Easy run",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 1800,
+        "distance": "",
+        "notes": "Easy pace 6:15–6:45/km · conversational",
+        "id": "tri27-easy-run-1",
+        "level": 7
+       }
+      ],
+      "id": "tri27-easy-run"
+     },
+     {
+      "name": "Recovery run",
+      "type": "run",
+      "tags": [
+       "run"
+      ],
+      "notes": "Very easy, after a hard day.",
+      "exercises": [
+       {
+        "name": "Recovery run",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 1500,
+        "distance": "",
+        "notes": "6:50–7:20/km · very easy",
+        "id": "tri27-recovery-run-1",
+        "level": 7
+       }
+      ],
+      "id": "tri27-recovery-run"
+     },
+     {
+      "name": "Fun run",
+      "type": "run",
+      "tags": [
+       "run"
+      ],
+      "notes": "Your call: route, pace, company.",
+      "exercises": [
+       {
+        "name": "Fun run",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 1800,
+        "distance": "",
+        "notes": "However you feel",
+        "id": "tri27-fun-run-1",
+        "level": 7
+       }
+      ],
+      "id": "tri27-fun-run"
+     },
+     {
+      "name": "Long run — steady",
+      "type": "run",
+      "tags": [
+       "run"
+      ],
+      "notes": "Weekly long run at easy pace.",
+      "exercises": [
+       {
+        "name": "Long run",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 2400,
+        "distance": "",
+        "notes": "Easy pace 6:15–6:45/km",
+        "id": "tri27-long-run-steady-1",
+        "level": 7
+       }
+      ],
+      "id": "tri27-long-run-steady"
+     },
+     {
+      "name": "Long run — fast finish",
+      "type": "run",
+      "tags": [
+       "run"
+      ],
+      "notes": "Max once every 2 weeks.",
+      "exercises": [
+       {
+        "name": "Long run",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 3300,
+        "distance": "",
+        "notes": "Steady, last 10 min at tempo 5:20–5:35/km",
+        "id": "tri27-long-run-fast-finish-1",
+        "level": 7
+       }
+      ],
+      "id": "tri27-long-run-fast-finish"
+     },
+     {
+      "name": "Fartlek",
+      "type": "run",
+      "tags": [
+       "run"
+      ],
+      "notes": "Quality run.",
+      "exercises": [
+       {
+        "name": "Warm-up jog",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 600,
+        "distance": "",
+        "notes": "Easy",
+        "id": "tri27-fartlek-1",
+        "level": 7
+       },
+       {
+        "name": "Add run drills",
+        "kind": "time",
+        "rounds": "",
+        "time": 300,
+        "notes": "Drills / strides you're researching",
+        "id": "tri27-fartlek-2",
+        "level": 7
+       },
+       {
+        "name": "Fartlek",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 840,
+        "distance": "",
+        "notes": "6–8 x 1 min fast (4:50–5:05/km) / 1 min easy",
+        "id": "tri27-fartlek-3",
+        "level": 7
+       },
+       {
+        "name": "Cool-down jog",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 600,
+        "distance": "",
+        "notes": "Easy",
+        "id": "tri27-fartlek-4",
+        "level": 7
+       }
+      ],
+      "id": "tri27-fartlek"
+     },
+     {
+      "name": "Short fast run",
+      "type": "run",
+      "tags": [
+       "run"
+      ],
+      "notes": "Quality run.",
+      "exercises": [
+       {
+        "name": "Warm-up jog",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 600,
+        "distance": "",
+        "notes": "Easy",
+        "id": "tri27-short-fast-run-1",
+        "level": 7
+       },
+       {
+        "name": "Add run drills",
+        "kind": "time",
+        "rounds": "",
+        "time": 300,
+        "notes": "Drills / strides you're researching",
+        "id": "tri27-short-fast-run-2",
+        "level": 7
+       },
+       {
+        "name": "Tempo run",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 1200,
+        "distance": "",
+        "notes": "20 min @ tempo 5:20–5:35/km",
+        "id": "tri27-short-fast-run-3",
+        "level": 7
+       },
+       {
+        "name": "Cool-down jog",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 600,
+        "distance": "",
+        "notes": "Easy",
+        "id": "tri27-short-fast-run-4",
+        "level": 7
+       }
+      ],
+      "id": "tri27-short-fast-run"
+     },
+     {
+      "name": "Race-pace run",
+      "type": "run",
+      "tags": [
+       "run"
+      ],
+      "notes": "Quality run.",
+      "exercises": [
+       {
+        "name": "Warm-up jog",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 600,
+        "distance": "",
+        "notes": "Easy",
+        "id": "tri27-race-pace-run-1",
+        "level": 7
+       },
+       {
+        "name": "Add run drills",
+        "kind": "time",
+        "rounds": "",
+        "time": 300,
+        "notes": "Drills / strides you're researching",
+        "id": "tri27-race-pace-run-2",
+        "level": 7
+       },
+       {
+        "name": "Race-pace reps",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 0,
+        "distance": 4,
+        "notes": "3–4 x 1km @ 10K race pace (~5:10–5:15 now, 4:48 goal), 2 min jog between",
+        "id": "tri27-race-pace-run-3",
+        "level": 7
+       },
+       {
+        "name": "Cool-down jog",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 600,
+        "distance": "",
+        "notes": "Easy",
+        "id": "tri27-race-pace-run-4",
+        "level": 7
+       }
+      ],
+      "id": "tri27-race-pace-run"
+     },
+     {
+      "name": "5K time trial",
+      "type": "run",
+      "tags": [
+       "run"
+      ],
+      "notes": "Test weeks. Resets your paces.",
+      "exercises": [
+       {
+        "name": "Warm-up jog",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 600,
+        "distance": "",
+        "notes": "Easy + 2 strides",
+        "id": "tri27-5k-time-trial-1",
+        "level": 7
+       },
+       {
+        "name": "5K time trial",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 0,
+        "distance": 5,
+        "notes": "Hard but even · log time + pace",
+        "id": "tri27-5k-time-trial-2",
+        "level": 7
+       },
+       {
+        "name": "Cool-down jog",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 600,
+        "distance": "",
+        "notes": "Easy",
+        "id": "tri27-5k-time-trial-3",
+        "level": 7
+       }
+      ],
+      "id": "tri27-5k-time-trial"
+     },
+     {
+      "name": "Steady ride",
+      "type": "bike",
+      "tags": [
+       "bike"
+      ],
+      "notes": "RPE 3–4.",
+      "exercises": [
+       {
+        "name": "Bike ride",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 2700,
+        "distance": "",
+        "notes": "RPE 3–4 · cadence 85–95 · log distance + avg km/h",
+        "id": "tri27-steady-ride-1",
+        "level": 7
+       }
+      ],
+      "id": "tri27-steady-ride"
+     },
+     {
+      "name": "Hard intervals ride",
+      "type": "bike",
+      "tags": [
+       "bike"
+      ],
+      "notes": "Optional 2nd ride.",
+      "exercises": [
+       {
+        "name": "Easy spin",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 600,
+        "distance": "",
+        "notes": "Warm-up",
+        "id": "tri27-hard-intervals-ride-1",
+        "level": 7
+       },
+       {
+        "name": "Hard intervals",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 900,
+        "distance": "",
+        "notes": "5–6 x 1 min hard (RPE 8) / 2 min easy",
+        "id": "tri27-hard-intervals-ride-2",
+        "level": 7
+       },
+       {
+        "name": "Easy spin",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 600,
+        "distance": "",
+        "notes": "Cool-down",
+        "id": "tri27-hard-intervals-ride-3",
+        "level": 7
+       }
+      ],
+      "id": "tri27-hard-intervals-ride"
+     },
+     {
+      "name": "Hard distance ride",
+      "type": "bike",
+      "tags": [
+       "bike"
+      ],
+      "notes": "Optional 2nd ride / test.",
+      "exercises": [
+       {
+        "name": "Easy spin",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 600,
+        "distance": "",
+        "notes": "Warm-up",
+        "id": "tri27-hard-distance-ride-1",
+        "level": 7
+       },
+       {
+        "name": "Hard distance",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 1200,
+        "distance": "",
+        "notes": "20–30 min steady-hard (RPE 7–8) · log distance, beat it next time",
+        "id": "tri27-hard-distance-ride-2",
+        "level": 7
+       },
+       {
+        "name": "Easy spin",
+        "kind": "cardio",
+        "unit": "km",
+        "time": 300,
+        "distance": "",
+        "notes": "Cool-down",
+        "id": "tri27-hard-distance-ride-3",
+        "level": 7
+       }
+      ],
+      "id": "tri27-hard-distance-ride"
+     }
+    ],
+    "plan": [
+     {
+      "date": "2026-12-28",
+      "note": "w/c 28 Dec — Settle in (~7 h). Christmas week: no quality run. Guide day (assumes Mon–Wed off, Thu–Sun shifts from 14:30). Move anything to fit your real rota.",
+      "sessions": [
+       {
+        "name": "Easy run",
+        "set": {}
+       },
+       {
+        "name": "Legs A — squat",
+        "set": {}
+       },
+       {
+        "name": "Steady ride",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2026-12-29",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Swim B — endurance, 35–40 min",
+        "set": {
+         "Main set": {
+          "sets": 8,
+          "laps": 1,
+          "notes": "8 x 1 lap, 20s rest"
+         },
+         "Nonstop swim": {
+          "laps": 5
+         }
+        }
+       },
+       {
+        "name": "Push A — bench",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2026-12-30",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Long run — steady",
+        "set": {
+         "Long run": {
+          "time": 2400
+         }
+        }
+       },
+       {
+        "name": "Swim C — short, easy, 25 min",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2026-12-31",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Pull A — pull-ups",
+        "set": {}
+       },
+       {
+        "name": "Swim A — technique, 35–40 min",
+        "set": {
+         "Front crawl": {
+          "notes": "20–30s rest · breathe every 2 is fine this week"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "date": "2027-01-01",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Fun run",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-02",
+      "note": "Rest day · AM + PM stretch",
+      "sessions": []
+     },
+     {
+      "date": "2027-01-03",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Weak point",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-04",
+      "note": "w/c 4 Jan — TEST WEEK (~8 h). Buy the watch before today. The 5K time trial resets your paces. Guide day (assumes Mon–Wed off, Thu–Sun shifts from 14:30). Move anything to fit your real rota.",
+      "sessions": [
+       {
+        "name": "5K time trial",
+        "set": {}
+       },
+       {
+        "name": "Legs B — leg press",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-05",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Swim B — endurance, 35–40 min",
+        "set": {
+         "Main set": {
+          "sets": 1,
+          "laps": 6,
+          "notes": "TEST: after the warm-up do the max nonstop swim first, rest 3 min, then 6 laps timed (log time + resets), then 4 x 1 lap easy"
+         },
+         "Nonstop swim": {
+          "laps": 6,
+          "notes": "TEST: max nonstop when fresh (log laps + resets)"
+         }
+        }
+       },
+       {
+        "name": "Push B — dumbbell press",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-06",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Long run — steady",
+        "set": {
+         "Long run": {
+          "time": 2400
+         }
+        }
+       },
+       {
+        "name": "Swim C — short, easy, 25 min",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-07",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Pull B — lat pulldown",
+        "set": {}
+       },
+       {
+        "name": "Swim A — technique, 35–40 min",
+        "set": {
+         "Front crawl": {
+          "notes": "20–30s rest · film 2 laps today"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "date": "2027-01-08",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Hard distance ride",
+        "set": {
+         "Hard distance": {
+          "time": 1200,
+          "notes": "20-MIN BIKE TEST: as hard as you can hold for 20 min · log distance"
+         }
+        }
+       },
+       {
+        "name": "Easy run",
+        "set": {
+         "Easy run": {
+          "time": 1500
+         }
+        }
+       }
+      ]
+     },
+     {
+      "date": "2027-01-09",
+      "note": "Rest day · AM + PM stretch",
+      "sessions": []
+     },
+     {
+      "date": "2027-01-10",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Weak point",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-11",
+      "note": "w/c 11 Jan — Build (~9 h). Target: 8 laps nonstop. Guide day (assumes Mon–Wed off, Thu–Sun shifts from 14:30). Move anything to fit your real rota.",
+      "sessions": [
+       {
+        "name": "Fartlek",
+        "set": {}
+       },
+       {
+        "name": "Legs A — squat",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-12",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Swim B — endurance, 35–40 min",
+        "set": {
+         "Main set": {
+          "sets": 5,
+          "laps": 2,
+          "notes": "5 x 2 laps (20s rest), then 2 x 3 laps (30s rest)"
+         },
+         "Nonstop swim": {
+          "laps": 8
+         }
+        }
+       },
+       {
+        "name": "Steady ride",
+        "set": {
+         "Bike ride": {
+          "time": 3600
+         }
+        }
+       },
+       {
+        "name": "Push A — bench",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-13",
+      "note": "Optional: Hard intervals ride if you feel good.",
+      "sessions": [
+       {
+        "name": "Long run — steady",
+        "set": {
+         "Long run": {
+          "time": 3000
+         }
+        }
+       },
+       {
+        "name": "Swim C — short, easy, 25 min",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-14",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Pull A — pull-ups",
+        "set": {}
+       },
+       {
+        "name": "Swim A — technique, 35–40 min",
+        "set": {
+         "Front crawl": {
+          "notes": "Breathe every 3 for a full lap on at least 4 of the 8"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "date": "2027-01-15",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Easy run",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-16",
+      "note": "Rest day · AM + PM stretch",
+      "sessions": []
+     },
+     {
+      "date": "2027-01-17",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Weak point",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-18",
+      "note": "w/c 18 Jan — EASIER WEEK (~6 h): volume −30%, 1 set fewer, no weak-point session or optional rides. Guide day (assumes Mon–Wed off, Thu–Sun shifts from 14:30). Move anything to fit your real rota.",
+      "sessions": [
+       {
+        "name": "Short fast run",
+        "set": {
+         "Tempo run": {
+          "time": 900,
+          "notes": "15 min @ tempo 5:20–5:35/km (shorter, easier week)"
+         }
+        }
+       },
+       {
+        "name": "Legs B — leg press",
+        "set": {
+         "Leg press": {
+          "sets": 3,
+          "notes": "1 heavy top set of 8, then 3 x 10–12 · Easier week: 1 set fewer, same weights"
+         },
+         "Leg extension": {
+          "sets": 2,
+          "notes": "Easier week: 1 set fewer, same weights"
+         },
+         "Hamstring curl": {
+          "sets": 2,
+          "notes": "3 x 10–12 · Easier week: 1 set fewer, same weights"
+         },
+         "Lunges / split squats": {
+          "sets": 1,
+          "notes": "10 each leg · Easier week: 1 set fewer, same weights"
+         },
+         "Calf raise": {
+          "sets": 2,
+          "notes": "3 x 12–15 · Easier week: 1 set fewer, same weights"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "date": "2027-01-19",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Swim B — endurance, 35–40 min",
+        "set": {
+         "Main set": {
+          "sets": 6,
+          "laps": 2,
+          "notes": "6 x 2 laps easy, 30s rest"
+         },
+         "Nonstop swim": {
+          "laps": 7,
+          "notes": "6–8 laps, easy · up to 3 resets"
+         }
+        }
+       },
+       {
+        "name": "Steady ride",
+        "set": {
+         "Bike ride": {
+          "time": 2700
+         }
+        }
+       },
+       {
+        "name": "Push B — dumbbell press",
+        "set": {
+         "Dumbbell chest press": {
+          "sets": 3,
+          "notes": "Flat or incline · 1 heavy top set of 6–8, then 3 x 8–10 · Easier week: 1 set fewer, same weights"
+         },
+         "Shoulder press (your choice)": {
+          "sets": 2,
+          "notes": "Slot: machine, barbell, Arnold… · 3 x 8–10 · Easier week: 1 set fewer, same weights"
+         },
+         "Pec deck": {
+          "sets": 2,
+          "notes": "Easier week: 1 set fewer, same weights"
+         },
+         "Lateral raise": {
+          "sets": 2,
+          "notes": "Or another raise · 3 x 12–15 · Easier week: 1 set fewer, same weights"
+         },
+         "Triceps accessory (your choice)": {
+          "sets": 2,
+          "notes": "Slot: dips, pushdown or extension · 3 x 10–12 · Easier week: 1 set fewer, same weights"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "date": "2027-01-20",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Long run — steady",
+        "set": {
+         "Long run": {
+          "time": 2700
+         }
+        }
+       },
+       {
+        "name": "Swim C — short, easy, 25 min",
+        "set": {
+         "Add drills": {
+          "time": 600,
+          "notes": "Shorter this week (~10 min)"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "date": "2027-01-21",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Pull B — lat pulldown",
+        "set": {
+         "Lat pulldown": {
+          "sets": 3,
+          "notes": "Heavy: 1 top set of 6–8, then 3 x 8–10 · grip variation · Easier week: 1 set fewer, same weights"
+         },
+         "Dumbbell / barbell row": {
+          "sets": 2,
+          "notes": "3 x 8–10 · Easier week: 1 set fewer, same weights"
+         },
+         "Pull-up": {
+          "sets": 2,
+          "notes": "Volume: 3 x max · Easier week: 1 set fewer, same weights"
+         },
+         "Face pull": {
+          "sets": 2,
+          "notes": "Easier week: 1 set fewer, same weights"
+         },
+         "Hammer curl": {
+          "sets": 2,
+          "notes": "3 x 10–12 · Easier week: 1 set fewer, same weights"
+         }
+        }
+       },
+       {
+        "name": "Swim A — technique, 35–40 min",
+        "set": {
+         "Front crawl": {
+          "sets": 6
+         }
+        }
+       }
+      ]
+     },
+     {
+      "date": "2027-01-22",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Recovery run",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-23",
+      "note": "Rest day · AM + PM stretch",
+      "sessions": []
+     },
+     {
+      "date": "2027-01-24",
+      "note": "Rest day (easier week)",
+      "sessions": []
+     },
+     {
+      "date": "2027-01-25",
+      "note": "w/c 25 Jan — Build (~9 h 15). End-Jan checkpoint: 10 laps nonstop. Guide day (assumes Mon–Wed off, Thu–Sun shifts from 14:30). Move anything to fit your real rota.",
+      "sessions": [
+       {
+        "name": "Race-pace run",
+        "set": {}
+       },
+       {
+        "name": "Legs A — squat",
+        "set": {
+         "Back squat": {
+          "notes": "Push the top set to RPE 8 this week"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "date": "2027-01-26",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Swim B — endurance, 35–40 min",
+        "set": {
+         "Main set": {
+          "sets": 4,
+          "laps": 3,
+          "notes": "4 x 3 laps, 30s rest"
+         },
+         "Nonstop swim": {
+          "laps": 10,
+          "notes": "END-JAN CHECKPOINT · up to 3 resets"
+         }
+        }
+       },
+       {
+        "name": "Steady ride",
+        "set": {
+         "Bike ride": {
+          "time": 4500
+         }
+        }
+       },
+       {
+        "name": "Push A — bench",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-27",
+      "note": "Optional: Hard distance ride (20–30 min steady-hard) if you feel good.",
+      "sessions": [
+       {
+        "name": "Long run — fast finish",
+        "set": {}
+       },
+       {
+        "name": "Swim C — short, easy, 25 min",
+        "set": {
+         "Easy front crawl": {
+          "notes": "Breathe every 3 (both sides)"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "date": "2027-01-28",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Pull A — pull-ups",
+        "set": {}
+       },
+       {
+        "name": "Swim A — technique, 35–40 min",
+        "set": {
+         "Front crawl": {
+          "sets": 6,
+          "notes": "6 x 1 lap, then 2 x 2 laps"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "date": "2027-01-29",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Easy run",
+        "set": {}
+       }
+      ]
+     },
+     {
+      "date": "2027-01-30",
+      "note": "Rest day · AM + PM stretch",
+      "sessions": []
+     },
+     {
+      "date": "2027-01-31",
+      "note": "",
+      "sessions": [
+       {
+        "name": "Weak point",
+        "set": {}
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

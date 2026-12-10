@@ -229,14 +229,16 @@ function editor(id) {
         const box = h('div', {}); const sh = PT.sheet('Your range: ' + lib.name, box);
         PT.rangeForm(box, lib, () => { ex.exId = lib.id; sh.close(); draw(); });
       } }, 'Set my range for this (warm-up → max)') : null,
-      !lib ? h('div', { class: 'small muted', style: { marginTop: '6px' } }, 'Not in your exercise library, so it scales from what was written.') : null);
+      !lib ? h('div', { class: 'small muted', style: { marginTop: '6px' } }, 'Not in your exercise library, so it scales from what was written.') : null,
+      h('textarea', { class: 'ex-note', placeholder: 'Note / cue (optional): shows under this exercise on the day', value: ex.notes || '', onchange: e => { ex.notes = e.target.value.trim(); } }));
   }
 
   function draw() {
     PT.fill(root,
       PT.back('#/sessions', 'Session library'),
       h('h1', {}, existing ? 'Edit session' : 'New session'),
-      PT.field('Name', nameIn), gap(14),
+      PT.field('Name', nameIn),
+      PT.field('About this session (optional)', h('textarea', { placeholder: 'What it is for, e.g. short easy swim for breathing rhythm', value: draft.notes || '', onchange: e => { draft.notes = e.target.value.trim(); } })), gap(14),
       h('button', { class: 'btn block', onclick: () => PT.browseSheet((list, fromSession, from) => {
         draft.exercises.push(...list);
         if (from && !parts.includes(from)) parts.push(from);

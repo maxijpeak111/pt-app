@@ -328,7 +328,7 @@ function taskRow(key, o) {
   const body = h('div', { class: 'task-body' });
   const wrap = h('div', { class: 'task' + (o.done ? ' done' : '') + (o.tick === 'skip' ? ' skipped' : '') + (openTask[key] ? ' open' : '') },
     h('div', { class: 'task-row', onclick: () => { openTask[key] = !openTask[key]; wrap.classList.toggle('open', openTask[key]); show(); } },
-      h('div', { class: 'task-main' }, o.tag ? h('div', { class: 'task-tag' }, o.tag) : null, h('div', { class: 'task-name' }, o.name), h('div', { class: 'task-amt' }, o.amt)),
+      h('div', { class: 'task-main' }, o.tag ? h('div', { class: 'task-tag' }, o.tag) : null, h('div', { class: 'task-name' }, o.name), h('div', { class: 'task-amt' }, o.amt), o.note ? h('div', { class: 'task-note' }, o.note) : null),
       tick || h('span', { class: 'task-chev' }, PT.icon('chev'))),
     body);
   function show() { if (openTask[key]) { if (!body.firstChild) PT.fill(body, o.body()); body.style.display = ''; } else body.style.display = 'none'; }
@@ -347,7 +347,7 @@ function exTask(date, en, refreshRing) {
   };
   const key = date + en.id;
   const row = taskRow(key, {
-    tag, name: en.name, amt: amtLine(), done: PT.hasActual(en),
+    tag, name: en.name, amt: amtLine(), note: en.note || '', done: PT.hasActual(en),
     tick: canDo ? (en.skipped ? 'skip' : PT.hasActual(en)) : undefined,
     onTick: () => {
       // quick log: no numbers yet and a plan → log it as planned; otherwise open it to type
@@ -506,6 +506,7 @@ function entryCard(date, en, redraw, planMode) {
         const go = () => { const d = ensureDay(date); d.exs = d.exs.filter(x => x.id !== en.id); PT.syncDayLog(date); PT.save(); redraw(); };
         if (PT.hasActual(en)) PT.confirm('Remove ' + en.name + ' and what you logged for it?', 'Remove', go); else go();
       } }, '✕')),
+    h('textarea', { class: 'ex-note', placeholder: 'Note / cue for this exercise (optional)', value: en.note || '', onchange: e => { en.note = e.target.value.trim(); PT.save(); } }),
     last ? h('div', { class: 'small muted', style: { marginTop: '2px' } }, 'Last time (' + PT.niceDate(last.date) + '): ' + PT.exText(Object.assign({ kind: en.kind, unit: en.unit }, last.ex))) : null,
     gap(8),
     // One set of boxes. Planning ahead: you type the plan and it shows faded. On the day: the plan sits faded in the

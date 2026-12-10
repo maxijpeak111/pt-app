@@ -347,3 +347,8 @@ i.pl{background:var(--red)}i.ok{background:var(--ok)}i.miss{background:transpare
 .why-row:last-child{border-bottom:0}
 .mgrid{margin-top:4px}.seg+.wk-nav{margin-top:14px}
 .step .row{flex-wrap:nowrap}.step .row .btn.small{padding:8px 10px}
+
+/* v21: exercise notes / cues */
+.task-note{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35;white-space:pre-line}
+.tc-note{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px;line-height:1.3}
+.ex-note{min-height:44px;margin-top:8px;font-size:14px}

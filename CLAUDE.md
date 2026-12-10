@@ -88,3 +88,11 @@ All planned features are built: session builder and merge, weekly planner with s
 logging, goals/progress, recovery (stretches, sauna/bike/walk), nutrition, sleep, meditation,
 exercise library with demo links, personal quotes/principles, backup.
 Not yet checked on a real phone. Ideas for later: barcode scanning, accounts and sync for a public version.
+
+## v21 (10 Dec 2026): plan placement + exercise notes
+- Session exercises carry `notes` (cue/target text); `PT.makeEntry` copies it to the day entry as `en.note`, shown under the
+  exercise on the day (task row), on Today, and editable in the entry card and the session editor. Sessions can have `notes` ("about").
+- updates.json `data.plan: [{date, note, sessions:[{name, set:{"<exercise name>": {sets,reps,kg,laps,time,distance,rounds,notes}}}]}]`
+  places saved sessions on dates with planned amounts written in (`en.plan`), tagged `fromUpdate`; skips a session already on that day;
+  day note prepended once. Update `2026-12-10-triathlon-jan-2027`: 22 triathlon sessions (ids `tri27-*`) + January 2027 guide days
+  (Mon–Wed off assumed; owner moves days to his real rota).

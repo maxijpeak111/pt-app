@@ -159,6 +159,7 @@ function sportFolder(sp) {
     h('h2', {}, 'Saved sessions · ' + list.length),
     list.length ? list.map(x => h('a', { class: 'card tap', href: '#/sessions/' + x.id },
       h('div', { class: 'row between' }, h('b', {}, x.name || 'Untitled'), h('span', { class: 'red' }, '›')),
+      x.notes ? h('div', { class: 'small', style: { marginTop: '2px' } }, x.notes) : null,
       h('div', { class: 'small muted' }, (x.exercises || []).map(e => e.name).slice(0, 5).join(' · ') || 'No exercises yet'))) :
       h('div', { class: 'empty' }, 'No ' + meta[1].toLowerCase() + ' sessions saved yet.'),
     h('a', { class: 'btn block', href: '#/sessions/new' }, '+ New session'),
