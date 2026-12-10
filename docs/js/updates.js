@@ -23,6 +23,32 @@ function addNew(list, items) {
   });
   return n;
 }
+function placePlan(u) {
+  const st = PT.state, d = u.data || {};
+  if (!d.plan || !d.plan.length) return 0;
+  st.planPlaced = st.planPlaced || [];
+  if (st.planPlaced.includes(u.id)) return 0;
+  let n = 0;
+  (d.plan || []).forEach(pd => {
+    if (!pd || !/^\d{4}-\d{2}-\d{2}$/.test(String(pd.date || ''))) return;
+    const day = PT.ensureDay(pd.date); day.exs = day.exs || [];
+    (pd.sessions || []).forEach(ps => {
+      const nm = String(typeof ps === 'string' ? ps : ps.name || '').trim().toLowerCase();
+      const s = st.sessions.find(x => String(x.name || '').trim().toLowerCase() === nm); if (!s) return;
+      if (day.exs.some(en => en.fromSession === s.id)) return;
+      const set = (ps && ps.set) || {};
+      s.exercises.forEach(e => {
+        const o = Object.assign({}, e, set[e.name] || {});
+        const en = PT.makeEntry(Object.assign({}, o, { plan: o }), { fromSession: s.id, fromUpdate: u.id });
+        day.exs.push(en);
+      });
+      n++;
+    });
+    if (pd.note && !(day.note || '').includes(pd.note)) day.note = day.note ? pd.note + '\n' + day.note : pd.note;
+  });
+  st.planPlaced.push(u.id);
+  return n;
+}
 function apply(u) {
   const st = PT.state, d = u.data || {};
   ['sessions', 'exercises', 'customStretches', 'routines', 'foods', 'meals', 'quotes'].forEach(k => { st[k] = st[k] || []; addNew(st[k], d[k]); });
@@ -37,22 +63,7 @@ function apply(u) {
       g.steps = g.steps || []; addNew(g.steps, (it.steps || []).map(s => Object.assign({ done: false }, s)));
     });
   });
-  (d.plan || []).forEach(pd => {
-    if (!pd || !/^\d{4}-\d{2}-\d{2}$/.test(String(pd.date || ''))) return;
-    const day = PT.ensureDay(pd.date); day.exs = day.exs || [];
-    (pd.sessions || []).forEach(ps => {
-      const nm = String(typeof ps === 'string' ? ps : ps.name || '').trim().toLowerCase();
-      const s = st.sessions.find(x => String(x.name || '').trim().toLowerCase() === nm); if (!s) return;
-      if (day.exs.some(en => en.fromSession === s.id)) return;
-      const set = (ps && ps.set) || {};
-      s.exercises.forEach(e => {
-        const o = Object.assign({}, e, set[e.name] || {});
-        const en = PT.makeEntry(Object.assign({}, o, { plan: o }), { fromSession: s.id, fromUpdate: u.id });
-        day.exs.push(en);
-      });
-    });
-    if (pd.note && !(day.note || '').includes(pd.note)) day.note = day.note ? pd.note + '\n' + day.note : pd.note;
-  });
+  placePlan(u);
   (d.goalSteps || []).forEach(gs => {
     const rx = gs.goalMatch ? new RegExp(gs.goalMatch, 'i') : null;
     st.goalAreas.forEach(a => a.items.forEach(g => { if (g.id === gs.goalId || (rx && rx.test(g.text))) { g.steps = g.steps || []; addNew(g.steps, (gs.steps || []).map(s => Object.assign({ done: false }, s))); } }));
@@ -63,6 +74,10 @@ PT.checkUpdates = async function () {
   try { const r = await fetch('updates.json', { cache: 'no-store' }); if (!r.ok) return; list = (await r.json()).updates || []; } catch (e) { return; }
   const st = PT.state; st.appliedUpdates = st.appliedUpdates || [];
   const todo = list.filter(u => u && u.id && !st.appliedUpdates.includes(u.id));
+  // v21: calendar placements are tracked on their own, so an update an older app version already took in
+  // (it only knew how to add the sessions) still gets its days placed now.
+  const late = list.filter(u => u && u.id && st.appliedUpdates.includes(u.id) && u.data && u.data.plan && !(st.planPlaced || []).includes(u.id));
+  if (late.length) { let n = 0; late.forEach(u => { try { n += placePlan(u); } catch (e) { console.warn('plan failed', u.id, e); } }); PT.save(); PT.render(); if (n) PT.toast('Calendar updated: ' + n + ' sessions placed'); }
   if (!todo.length) return;
   try { localStorage.setItem('pt.v1.preupdate', JSON.stringify(st)); } catch (e) { /* storage full: still safe, merge only adds */ }
   todo.forEach(u => { try { apply(u); } catch (e) { console.warn('update failed', u.id, e); } st.appliedUpdates.push(u.id); });
