@@ -96,3 +96,13 @@ Not yet checked on a real phone. Ideas for later: barcode scanning, accounts and
   places saved sessions on dates with planned amounts written in (`en.plan`), tagged `fromUpdate`; skips a session already on that day;
   day note prepended once. Update `2026-12-10-triathlon-jan-2027`: 22 triathlon sessions (ids `tri27-*`) + January 2027 guide days
   (Mon–Wed off assumed; owner moves days to his real rota).
+
+## v25 (15 Dec 2026): Session Library + swapping out an older plan
+- updates.json `data.replaces: { plans: [older update id], sessions: [ids] }` (`replaceOld` in updates.js): takes off what that older
+  update placed, from today on, unless logged or the day is completed; copy in `state.replacedPlan[updateId]`; unedited, unused
+  shipped sessions are removed. Tracked in `state.plansReplaced`, so it self-repairs if old cached code took the update in first.
+  New session names must differ from the old ones (names are matched case-insensitively).
+- Plan sessions can have `skip: ["<exercise name>"]` (short versions).
+- Update `2026-12-15-session-library-jan-2027`: 29 sessions (ids `lib27-*`, names match the owner's Session Library in Notion) and
+  January 2027, replacing `2026-12-10-triathlon-jan-2027`. Optional sessions are day notes, so they never count as missed.
+- `sw.js` fetches with `cache: 'no-cache'` so code and data never arrive half old, half new.

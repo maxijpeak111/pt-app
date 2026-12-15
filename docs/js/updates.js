@@ -9,7 +9,11 @@
      plan: [{ date, note, sessions: [{ name, set: { "<exercise name>": { sets, reps, kg, laps, time, distance, rounds, notes } } }] }] } } ] }
    plan (v21): puts saved sessions (matched by name) onto dates, with the planned amounts written in and each exercise's
    notes underneath. A session already on that day is skipped; a day note is only added if it isn't there yet. Your
-   own sessions, logs and notes are never touched, and you can move or delete anything it placed. */
+   own sessions, logs and notes are never touched, and you can move or delete anything it placed.
+   A plan session can have skip: ["<exercise name>"] (left out that day, e.g. a short version).
+   replaces (v25): { plans: ["<older update id>"], sessions: ["<session id>"] } swaps out an older plan Claude placed. Only
+   entries that older update placed, from today on, on days not completed and with nothing logged are taken off (a copy
+   is kept in state.replacedPlan). Saved sessions go only if they are exactly as Claude shipped them and unused. */
 (function () {
 'use strict';
 const PT = window.PT;
@@ -37,7 +41,9 @@ function placePlan(u) {
       const s = st.sessions.find(x => String(x.name || '').trim().toLowerCase() === nm); if (!s) return;
       if (day.exs.some(en => en.fromSession === s.id)) return;
       const set = (ps && ps.set) || {};
+      const skip = ((ps && ps.skip) || []).map(x => String(x).toLowerCase());
       s.exercises.forEach(e => {
+        if (skip.includes(String(e.name).toLowerCase())) return;
         const o = Object.assign({}, e, set[e.name] || {});
         const en = PT.makeEntry(Object.assign({}, o, { plan: o }), { fromSession: s.id, fromUpdate: u.id });
         day.exs.push(en);
@@ -49,8 +55,35 @@ function placePlan(u) {
   st.planPlaced.push(u.id);
   return n;
 }
-function apply(u) {
+const COMPARE = ['name', 'kind', 'sets', 'reps', 'kg', 'laps', 'time', 'distance', 'rounds', 'notes'];
+const print = s => JSON.stringify([s.name, s.notes || '', (s.routineIds || []).length, (s.exercises || []).map(e => COMPARE.map(k => e[k] == null ? '' : String(e[k])))]);
+// Swap out an older plan (see "replaces" above). Tracked on its own, so it still runs if an older app version took the update in.
+function replaceOld(u, list) {
+  const st = PT.state, r = u.data && u.data.replaces; if (!r) return false;
+  st.plansReplaced = st.plansReplaced || [];
+  if (st.plansReplaced.includes(u.id)) return false;
+  const today = PT.today(), ids = r.plans || [], kept = {};
+  const olds = list.filter(x => x && ids.includes(x.id) && x.data);
+  Object.keys(st.plan).filter(d => d >= today).forEach(d => {
+    const day = st.plan[d]; if (!day || PT.dayCompleted(d)) return;
+    const out = (day.exs || []).filter(en => ids.includes(en.fromUpdate) && !PT.hasActual(en));
+    if (out.length) { kept[d] = { exs: out, note: day.note || '' }; day.exs = day.exs.filter(en => !out.includes(en)); }
+    olds.forEach(o => (o.data.plan || []).forEach(pd => {
+      if (pd.date === d && pd.note && (day.note || '').includes(pd.note)) { kept[d] = kept[d] || { exs: [], note: day.note }; day.note = day.note.replace(pd.note, '').replace(/^\n+|\n+$/g, ''); }
+    }));
+  });
+  if (Object.keys(kept).length) { st.replacedPlan = st.replacedPlan || {}; st.replacedPlan[u.id] = kept; }
+  const used = new Set();
+  Object.values(st.plan).forEach(day => ((day && day.exs) || []).forEach(en => en.fromSession && used.add(en.fromSession)));
+  (st.goalAreas || []).forEach(a => (a.items || []).forEach(g => (g.steps || []).forEach(x => x.sessionId && used.add(x.sessionId))));
+  const shipped = {}; olds.forEach(o => (o.data.sessions || []).forEach(s => { shipped[s.id] = print(s); }));
+  st.sessions = st.sessions.filter(s => !((r.sessions || []).includes(s.id) && !used.has(s.id) && shipped[s.id] === print(s)));
+  st.plansReplaced.push(u.id);
+  return true;
+}
+function apply(u, list) {
   const st = PT.state, d = u.data || {};
+  replaceOld(u, list);
   ['sessions', 'exercises', 'customStretches', 'routines', 'foods', 'meals', 'quotes'].forEach(k => { st[k] = st[k] || []; addNew(st[k], d[k]); });
   st.goalAreas = st.goalAreas || [];
   (d.goalAreas || []).forEach(a => {
@@ -78,9 +111,11 @@ PT.checkUpdates = async function () {
   // (it only knew how to add the sessions) still gets its days placed now.
   const late = list.filter(u => u && u.id && st.appliedUpdates.includes(u.id) && u.data && u.data.plan && !(st.planPlaced || []).includes(u.id));
   if (late.length) { let n = 0; late.forEach(u => { try { n += placePlan(u); } catch (e) { console.warn('plan failed', u.id, e); } }); PT.save(); PT.render(); if (n) PT.toast('Calendar updated: ' + n + ' sessions placed'); }
+  const lateSwap = list.filter(u => u && u.id && st.appliedUpdates.includes(u.id) && u.data && u.data.replaces && !(st.plansReplaced || []).includes(u.id));
+  if (lateSwap.length) { try { localStorage.setItem('pt.v1.preupdate', JSON.stringify(st)); } catch (e) { /* still safe, a copy is kept in state */ } lateSwap.forEach(u => { try { replaceOld(u, list); } catch (e) { console.warn('replace failed', u.id, e); } }); PT.save(); PT.render(); }
   if (!todo.length) return;
   try { localStorage.setItem('pt.v1.preupdate', JSON.stringify(st)); } catch (e) { /* storage full: still safe, merge only adds */ }
-  todo.forEach(u => { try { apply(u); } catch (e) { console.warn('update failed', u.id, e); } st.appliedUpdates.push(u.id); });
+  todo.forEach(u => { try { apply(u, list); } catch (e) { console.warn('update failed', u.id, e); } st.appliedUpdates.push(u.id); });
   PT.save(); PT.render();
   PT.toast(todo.length === 1 ? 'Updated: ' + (todo[0].title || 'from Claude') : todo.length + ' updates from Claude added');
 };
