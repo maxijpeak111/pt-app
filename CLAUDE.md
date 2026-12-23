@@ -109,3 +109,8 @@ Not yet checked on a real phone. Ideas for later: barcode scanning, accounts and
 
 ## v26 (23 Dec 2026)
 - updates.json `data.unplan: [{date, from:[update ids], clearNote?, note?}]` takes sessions an earlier update placed off one day (never logged or hand-added ones; copy in `state.replacedPlan`). Used to clear 12 Jan 2027.
+
+## v27 (23 Dec 2026): own after-training routines
+- updates.json `data.sessionRoutines: [{sessions:[ids], routines:[ids]}]` attaches recovery routines to saved sessions. Update `2026-12-23-stretch-routines`: 6 routines (ids `rt27-*`, stretches `st27-*`) on the `lib27-*` sessions; several sessions in a day combine without repeats.
+- A day with attached/auto routines shows only those (`SHOW` = fixed count); generic matches sit under Show more. Weak point sessions carry their own mobility exercise.
+- Note: attaching a routine changes a session's print, so a later `replaces` will keep that session unless handled.

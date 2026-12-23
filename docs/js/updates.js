@@ -98,6 +98,9 @@ function apply(u, list) {
   replaceOld(u, list);
   unplan(u);
   ['sessions', 'exercises', 'customStretches', 'routines', 'foods', 'meals', 'quotes'].forEach(k => { st[k] = st[k] || []; addNew(st[k], d[k]); });
+  // data.sessionRoutines: [{ sessions: [ids], routines: [ids] }] attaches recovery routines to saved sessions (only adds)
+  (d.sessionRoutines || []).forEach(x => st.sessions.forEach(ss => { if (!(x.sessions || []).includes(ss.id)) return;
+    ss.routineIds = ss.routineIds || []; (x.routines || []).forEach(id => { if (!ss.routineIds.includes(id) && st.routines.some(r => r.id === id)) ss.routineIds.push(id); }); }));
   st.goalAreas = st.goalAreas || [];
   (d.goalAreas || []).forEach(a => {
     let ex = st.goalAreas.find(x => x.id === a.id || x.title.toLowerCase() === String(a.title).toLowerCase());

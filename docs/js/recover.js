@@ -60,10 +60,10 @@ PT.stretchList = (date, tags, phase, withPicked) => {
   linkedIds.splice(0, 0, ...pre.filter(id => !linkedIds.includes(id)));
   const linked = linkedIds.map(PT.stretchById).filter(Boolean);
   const fixed = [...picked, ...linked.filter(x => !picked.some(p => p.id === x.id))];
-  const pickedIds = new Set(picked.map(x => x.id)), fixedIds = new Set(fixed.map(x => x.id));
+  const pickedIds = new Set(picked.map(x => x.id)), fixedIds = new Set(fixed.map(x => x.id)), fixedNames = new Set(fixed.map(x => x.name.toLowerCase()));
   const ot = [...openTags], score = x => x.tags.filter(t => ot.includes(t)).length;
-  const auto = ot.length ? PT.stretchesFor(ot, phase).filter(x => !fixedIds.has(x.id)).sort((a, b) => score(b) - score(a)) : [];
-  return { list: [...fixed, ...auto], SHOW: Math.max(6, fixed.length), pickedIds };
+  const auto = ot.length ? PT.stretchesFor(ot, phase).filter(x => !fixedIds.has(x.id) && !fixedNames.has(x.name.toLowerCase())).sort((a, b) => score(b) - score(a)) : [];
+  return { list: [...fixed, ...auto], SHOW: pre.length ? fixed.length : Math.max(6, fixed.length), pickedIds };
 };
 // Checklist for one phase (before or after), saved per day. Ones you added yourself come first and can be removed.
 PT.stretchBlock = (date, tags, phase, withPicked) => {
@@ -177,7 +177,7 @@ function recoveryLibrary() {
     h('p', { class: 'small muted', style: { marginTop: 0 } }, 'Build routines you repeat (e.g. "Post-run cool-down"). On any day, tap Add exercises → ★ Recovery routines to drop one into the Before or After box, or pick single stretches from the folders.'),
     h('h2', {}, 'Routines'),
     s.routines.length ? s.routines.map(r => h('a', { class: 'card tap', href: '#/library/recovery/r/' + r.id },
-      h('div', { class: 'row between' }, h('b', {}, r.name || 'Untitled routine'), h('span', { class: 'pill' }, r.phase === 'before' ? 'Before' : 'After')),
+      h('div', { class: 'row between' }, h('b', {}, r.name || 'Untitled routine'), h('span', { class: 'pill' }, r.when || (r.phase === 'before' ? 'Before' : 'After'))),
       h('div', { class: 'small muted' }, (r.forTags && r.forTags.length ? 'Auto on: ' + r.forTags.map(PT.tagLabel).join(', ') + ' · ' : '') + (r.items.map(id => (PT.stretchById(id) || {}).name).filter(Boolean).join(' · ') || 'No moves yet')))) : h('div', { class: 'empty' }, 'No routines yet.'),
     h('button', { class: 'btn block', onclick: () => { const r = { id: PT.uid(), name: '', phase: 'after', items: [] }; s.routines.push(r); PT.save(); location.hash = '#/library/recovery/r/' + r.id; } }, '+ New routine'),
     h('h2', {}, 'Warm-ups and stretches by folder'),
@@ -236,7 +236,7 @@ function routineEditor(id) {
       h('p', { class: 'small muted', style: { marginTop: 0 } }, 'e.g. tick Swimming for a swim routine. On a day with a swim and a back session, your Swim and Back routines are combined.'),
       h('h2', {}, 'Moves · ' + r.items.length),
       r.items.length ? r.items.map((sid, i) => { const st = PT.stretchById(sid); return st ? h('div', { class: 'card row between', style: { flexWrap: 'nowrap' } },
-        h('div', {}, h('b', {}, st.name), h('div', { class: 'small muted' }, st.hold)),
+        h('div', {}, h('b', {}, st.name), h('div', { class: 'small muted' }, st.hold + (st.how ? ' · ' + st.how : ''))),
         h('button', { class: 'btn ghost small', onclick: () => { r.items.splice(i, 1); PT.save(); drawPage(); } }, '✕')) : null; }) : h('div', { class: 'empty' }, 'No moves yet.'),
       h('button', { class: 'btn ghost block', onclick: pick }, '+ Add moves from folders'),
       h('div', { style: { height: '14px' } }),
