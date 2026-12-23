@@ -164,7 +164,7 @@ PT.spark = points => {
   const ys = points.map(p => p.y), min = Math.min(...ys), max = Math.max(...ys), span = max - min || 1;
   const d = points.map((p, i) => (i / (points.length - 1) * 100).toFixed(1) + ',' + (36 - (p.y - min) / span * 32).toFixed(1)).join(' ');
   const line = document.createElementNS(ns, 'polyline');
-  line.setAttribute('points', d); line.setAttribute('fill', 'none'); line.setAttribute('stroke', '#dc2626');
+  line.setAttribute('points', d); line.setAttribute('fill', 'none'); line.setAttribute('stroke', 'currentColor');
   line.setAttribute('stroke-width', '2'); line.setAttribute('vector-effect', 'non-scaling-stroke');
   svg.append(line);
   return svg;
@@ -212,7 +212,7 @@ PT.ring = (done, total, size) => {
   const circ = (color, off) => { const k = document.createElementNS(ns, 'circle'); k.setAttribute('cx', size / 2); k.setAttribute('cy', size / 2); k.setAttribute('r', r);
     k.setAttribute('fill', 'none'); k.setAttribute('stroke', color); k.setAttribute('stroke-width', sw); k.setAttribute('stroke-linecap', 'round');
     if (off != null) { k.setAttribute('stroke-dasharray', c); k.setAttribute('stroke-dashoffset', off); } return k; };
-  svg.append(circ('rgba(255,255,255,.09)'), circ(full ? 'var(--ok)' : 'var(--red2)', c * (1 - frac)));
+  svg.append(circ('var(--line)'), circ(full ? 'var(--ok)' : 'var(--red2)', c * (1 - frac)));
   return h('div', { class: 'ring', style: { width: size + 'px', height: size + 'px' } }, svg,
     h('div', { class: 'ring-txt' }, full ? PT.icon('check', 2.6) : [h('b', {}, done + '/' + total), h('small', {}, 'done')]));
 };
@@ -282,6 +282,8 @@ PT.shiftText = sh => sh ? PT.shiftName(sh) + ' ' + sh.start + '–' + sh.end : '
 /* ---------- a day's training as a plain title, e.g. "Swim and chest day" ---------- */
 const AREA = { swim: 'swim', run: 'run', bike: 'bike', mma: 'MMA', chest: 'chest', back: 'back', shoulders: 'shoulders', arms: 'arms', legs: 'legs', core: 'core', full: 'full body' };
 PT.dayTitle = date => {
+  const gs = PT.dayGroups ? PT.dayGroups(date) : [];
+  if (gs.length && gs.some(g => g.key.slice(0, 2) !== 'x-')) return gs.map(g => g.name).join(' + ');
   const areas = [];
   PT.dayExs(date).forEach(en => {
     const lib = PT.libEx(en);

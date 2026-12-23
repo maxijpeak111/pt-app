@@ -26,7 +26,7 @@ home-screen web app on an iPhone. **Long-term it becomes a public app for other 
 
 ## Rules
 
-- Design: dark, sleek, serious; red, black, white. Big tap targets, few taps to log. Respect iPhone safe areas.
+- Design (v28, 23 Dec 2026): shares the Life Planner's look, not identical: white + sea blue by day, slate + gold at night, serif greeting/quote, and a colour per sport (swim blue, run green, bike violet, weights coral). No red/black. Big tap targets, few taps to log. Respect iPhone safe areas.
 - Use relative paths only (the site lives under `/pt-app/`).
 - Never hard-code the owner's personal data (goals, shifts, quotes, targets). It is user data.
 - Keep units and labels configurable where possible; data shapes should be able to carry a user id later.
@@ -114,3 +114,9 @@ Not yet checked on a real phone. Ideas for later: barcode scanning, accounts and
 - updates.json `data.sessionRoutines: [{sessions:[ids], routines:[ids]}]` attaches recovery routines to saved sessions. Update `2026-12-23-stretch-routines`: 6 routines (ids `rt27-*`, stretches `st27-*`) on the `lib27-*` sessions; several sessions in a day combine without repeats.
 - A day with attached/auto routines shows only those (`SHOW` = fixed count); generic matches sit under Show more. Weak point sessions carry their own mobility exercise.
 - Note: attaching a routine changes a session's print, so a later `replaces` will keep that session unless handled.
+
+## v28 (23 Dec 2026): Life Planner look, session cards, weekly totals, moving sessions
+- The app is FIRST a training organiser/planner. PT course knowledge stays out (owner will build a separate study app). The app may be renamed later.
+- `js/cards.js`: `PT.dayGroups(date)` groups day.exs by saved session (`fromSession`), else by sport (view only, nothing new stored). `PT.sessionCard` (Today; tap to open, done as planned per session), `PT.weekTotalsBlock(ws)` (swim laps, run km, bike min, weights sessions, done / planned), `PT.sessionSheet`, `PT.moveSheet` / `PT.moveSession` (logged sessions stay put). `PT.dayTitle` now uses session names.
+- Colours: `.sp-<sport>` sets `--sp`. `--red`/`--red2` are now the accent (blue/gold); `--on` = text on accent; `--miss` = missed. Styles are the v28 block at the end of style.css.
+- More: Food, Recovery, Training, App; photos, sleep, meditation, journal, your code sit under "Everything else" (nothing deleted).

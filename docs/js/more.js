@@ -8,12 +8,13 @@ PT.views.more = function (parts) {
   const v = parts[1] && PT.moreViews[parts[1]];
   if (v) return v(parts);
   const groups = [
-    ['Fuel', [['#/fuel', 'Fuel today'], ['#/library/meals', 'Meals & foods'], ['#/more/body', 'Body & macro goals']]],
-    ['Plan', [['#/more/regular', 'Regular schedule'], ['#/progress', 'Training goals']]],
-    ['Body', [['#/more/photos', 'Progress photos'], ['#/more/sleep', 'Sleep']]],
-    ['Mind', [['#/journal', 'Journal'], ['#/more/journal', 'Journal log'], ['#/more/mind', 'Meditation'], ['#/more/code', 'Your code (motivation and quotes)']]],
+    ['Food', [['#/fuel', 'Food today'], ['#/library/meals', 'Meals & foods'], ['#/more/body', 'Body & macro goals']]],
+    ['Recovery', [['#/library/recovery', 'Stretches & routines']]],
+    ['Training', [['#/progress', 'Training goals'], ['#/more/regular', 'Regular schedule']]],
     ['App', [['#/more/settings', 'Settings & backup']]]];
-  return h('div', {}, h('h1', {}, 'More'), groups.map(([g, items]) => [h('h2', {}, g), h('div', { class: 'menu' }, items.map(([href, l]) => h('a', { href }, l, h('span', {}, '›'))))]));
+  const tucked = [['#/more/photos', 'Progress photos'], ['#/more/sleep', 'Sleep'], ['#/more/mind', 'Meditation'], ['#/journal', 'Journal'], ['#/more/journal', 'Journal log'], ['#/more/code', 'Your code (motivation and quotes)']];
+  return h('div', {}, h('h1', {}, 'More'), groups.map(([g, items]) => [h('h2', {}, g), h('div', { class: 'menu' }, items.map(([href, l]) => h('a', { href }, l, h('span', {}, '›'))))]),
+    h('details', { class: 'tucked' }, h('summary', {}, 'Everything else'), h('div', { class: 'menu' }, tucked.map(([href, l]) => h('a', { href }, l, h('span', {}, '›'))))));
 };
 
 /* ---------- Progress tab: one week at a time ---------- */

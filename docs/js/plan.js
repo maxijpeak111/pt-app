@@ -47,8 +47,8 @@ function monthView() {
     if (inM && exs.length) { planned++; if (done) trained++; }
     return h('a', { class: 'mcell' + (inM ? '' : ' out') + (d === today ? ' is-today' : ''), href: '#/plan/' + d },
       h('b', {}, PT.parse(d).getDate()),
-      h('div', { class: 'mdots' }, exs.length ? h('i', { class: done ? 'ok' : d < today ? 'miss' : 'pl' }) : null, sh ? h('i', { class: 'sh' }) : null),
-      exs.length ? h('small', {}, (PT.dayTitle(d) || '').replace(/ day$/, '')) : null);
+      h('div', { class: 'mdots' }, exs.length ? done ? h('i', { class: 'ok' }) : d < today ? h('i', { class: 'miss' }) : null : null, sh ? h('i', { class: 'sh' }) : null),
+      exs.length ? h('div', { class: 'msp' }, PT.dayGroups(d).slice(0, 6).map(g => h('i', { class: 'sp-' + g.sport }))) : null);
   };
   const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const grid = h('div', { class: 'mgrid' }, ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => h('div', { class: 'mhead' }, x)), cells.map(cell));
@@ -58,7 +58,7 @@ function monthView() {
       h('div', { class: 'wk-title' }, h('b', {}, MN[m] + ' ' + y), h('div', { class: 'small' }, planned ? trained + ' of ' + planned + ' training days done' : 'Nothing planned yet')),
       h('button', { class: 'icon-btn', 'aria-label': 'Next month', onclick: () => move(1) }, PT.icon('right'))),
     grid,
-    h('div', { class: 'small muted mkey' }, h('i', { class: 'pl' }), ' planned  ', h('i', { class: 'ok' }), ' done  ', h('i', { class: 'miss' }), ' missed  ', h('i', { class: 'sh' }), ' shift'));
+    h('div', { class: 'small muted mkey' }, [['swim', 'Swim'], ['run', 'Run'], ['bike', 'Bike'], ['strength', 'Weights']].map(([k, l]) => h('span', { class: 'mk' }, h('i', { class: 'sp-' + k }), ' ' + l)), h('br'), h('i', { class: 'ok' }), ' done  ', h('i', { class: 'miss' }), ' missed  ', h('i', { class: 'sh' }), ' shift'));
 }
 
 /* ---------- shifts for a whole week, with "Save + next week" for planning 2–4 weeks ahead ---------- */
@@ -100,7 +100,9 @@ function weekView() {
       h('button', { class: 'icon-btn', 'aria-label': 'Previous week', onclick: () => move(-7) }, PT.icon('left')),
       h('div', { class: 'wk-title' }, h('b', {}, label), h('div', { class: 'small' }, planned ? trained + ' of ' + planned + ' training days done' : 'Nothing planned yet')),
       h('button', { class: 'icon-btn', 'aria-label': 'Next week', onclick: () => move(7) }, PT.icon('right'))),
+    PT.weekTotalsBlock(anchor),
     h('div', { class: 'wrows' }, days.map(weekRow)),
+    planned ? h('p', { class: 'small muted' }, 'Tap a session to see it or move it to another day.') : null,
     PT.weeklyCard ? PT.weeklyCard(anchor) : null,
     h('div', { class: 'wk-tools' },
       anchor !== thisWs ? h('button', { class: 'btn ghost small', onclick: () => { anchor = thisWs; PT.render(); } }, 'Back to this week') : null,
@@ -136,18 +138,14 @@ function todayHero(date) {
 
 // One slim row per day: date, training, shift and what's planned, and a done tick.
 function weekRow(date) {
-  const day = PT.state.plan[date] || {}, exs = day.exs || [], title = PT.dayTitle(date);
-  const completed = PT.dayCompleted(date), past = date < PT.today();
-  const ag = PT.dayAgenda(date).filter(x => !x.suggested), rems = PT.remindersFor(date);
-  const sub = [day.shift ? PT.shiftText(day.shift).replace(' shift', '') : 'Day off', planLine(date), ag.length ? ag.length + ' in calendar' : ''].filter(Boolean).join(' · ');
-  return h('a', { class: 'wrow' + (exs.length ? '' : ' rest') + (date === PT.today() ? ' is-today' : ''), href: '#/plan/' + date },
-    h('div', { class: 'wrow-date' }, h('small', {}, PT.dayName(date).toUpperCase()), h('b', {}, PT.parse(date).getDate())),
-    h('div', { class: 'wrow-main' },
-      h('div', { class: 'wrow-title' }, title || 'Rest day'),
-      h('div', { class: 'wrow-sub' }, rems.length ? h('b', {}, (rems.length === 1 ? 'Reminder' : rems.length + ' reminders') + ' · ') : null, sub)),
-    h('div', { class: 'wrow-end' },
-      completed ? h('span', { class: 'st-done', 'aria-label': 'Completed' }, PT.icon('check', 3)) : past && exs.length ? h('span', { class: 'st-miss' }, 'Not done') : null,
-      completed ? null : PT.icon('chev')));
+  const day = PT.state.plan[date] || {}, gs = PT.dayGroups(date), completed = PT.dayCompleted(date), past = date < PT.today();
+  const ag = PT.dayAgenda(date).filter(x => !x.suggested), rems = PT.remindersFor(date), open = () => { location.hash = '#/plan/' + date; };
+  const sub = [day.shift ? day.shift.start + '–' + day.shift.end : '', ag.length ? ag.length + ' in calendar' : '', rems.length ? (rems.length === 1 ? 'Reminder' : rems.length + ' reminders') : ''].filter(Boolean).join(' · ');
+  return h('div', { class: 'wday' + (date === PT.today() ? ' is-today' : '') + (gs.length ? '' : ' rest') },
+    h('button', { class: 'wday-d', onclick: open, 'aria-label': 'Open ' + PT.niceDate(date) }, h('small', {}, PT.dayName(date)), h('b', {}, String(PT.parse(date).getDate()))),
+    h('div', { class: 'wday-m' }, gs.length ? h('div', { class: 'chips-sp' }, gs.map(g => h('button', { class: 'spc sp-' + g.sport + (g.done ? ' done' : ''), onclick: () => PT.sessionSheet(date, g.key) }, (g.done ? '✓ ' : '') + g.name))) : h('span', { class: 'muted' }, 'Rest day'),
+      sub ? h('div', { class: 'small muted' }, sub) : null),
+    h('button', { class: 'wday-e', onclick: open, 'aria-label': 'Open day' }, completed ? h('span', { class: 'st-done' }, PT.icon('check', 3)) : past && gs.length ? h('span', { class: 'st-miss' }, 'Not done') : PT.icon('chev')));
 }
 
 // How much of a day is ticked off: each exercise, the warm-up, the cool-down, and calendar items.
@@ -163,21 +161,6 @@ PT.dayProgress = date => {
   PT.dayAgenda(date).filter(x => !x.suggested).forEach(x => items.push(!!x.done));
   return { done: items.filter(Boolean).length, total: items.length };
 };
-
-// Short "what's planned" line for the week list, e.g. "Treadmill run 5 km · Strength 4 exercises"; after logging "3/5 km".
-const amt = (en, x) => en.kind === 'laps' ? (+x.sets || 1) + '×' + (+x.laps || 0) + ' laps' : en.kind === 'cardio' ? (+x.distance || 0) + ' ' + (en.unit || 'km') : en.kind === 'time' ? (+x.rounds || 0) + ' rounds' : '';
-function planLine(date) {
-  return PT.daySessions(date).map(u => {
-    if (u.kind === 'strength') return 'Strength ' + u.items.length + (u.items.length === 1 ? ' exercise' : ' exercises') + (u.done && PT.dayCompleted(date) ? ' ✓' : '');
-    const en = u.items[0], pl = PT.hasPlan(en) ? en.plan : null, ac = PT.dayCompleted(date) && PT.hasActual(en) ? en.actual : null;
-    if (u.kind === 'time') return u.items.map(e => e.name).join(', ') + (pl ? ' ' + amt(en, pl) : '') + (u.done && PT.dayCompleted(date) ? ' ✓' : '');
-    if (ac && pl) {
-      if (amt(en, ac) === amt(en, pl)) return en.name + ' ' + amt(en, ac) + ' ✓';
-      return en.name + ' ' + (en.kind === 'cardio' ? (+ac.distance || 0) + '/' + amt(en, pl) : en.kind === 'laps' ? (+ac.sets || 1) + '×' + (+ac.laps || 0) + '/' + amt(en, pl) : amt(en, ac) + ' of ' + amt(en, pl)) + ' ✓';
-    }
-    return en.name + (ac ? ' ' + amt(en, ac) + ' ✓' : pl ? ' ' + amt(en, pl) : '');
-  }).join(' · ');
-}
 
 function copyShifts() {
   const prev = PT.addDays(anchor, -7); let n = 0;
@@ -278,7 +261,9 @@ function dayView(date) {
   root.append(h('h2', { class: 'grp' }, 'Training', exs.length ? h('span', {}, canDo ? tdone + ' of ' + exs.length + ' logged' : exs.length + (exs.length === 1 ? ' exercise' : ' exercises')) : null));
   const list = h('div', { class: 'tasks' });
   if (exs.length) list.append(stretchTask(date, tags, 'before', refreshRing));
-  exs.forEach(en => list.append(exTask(date, en, refreshRing)));
+  const groups = PT.dayGroups(date);
+  groups.forEach(g => { list.append(h('div', { class: 'gh sp-' + g.sport }, h('span', { class: 'grow' }, h('b', {}, g.name), g.sub ? h('small', {}, g.sub) : null), g.logged ? null : h('button', { class: 'btn ghost small', onclick: () => PT.moveSheet(date, g.key) }, 'Move')));
+    g.items.forEach(en => list.append(exTask(date, en, refreshRing))); });
   if (exs.length) list.append(stretchTask(date, tags, 'after', refreshRing));
   list.append(saunaTask(date));
   [list,

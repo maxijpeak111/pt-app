@@ -352,3 +352,68 @@ i.pl{background:var(--red)}i.ok{background:var(--ok)}i.miss{background:transpare
 .task-note{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35;white-space:pre-line}
 .tc-note{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px;line-height:1.3}
 .ex-note{min-height:44px;margin-top:8px;font-size:14px}
+
+/* ===== v28: shares the Life Planner's look (sea blue by day, slate + gold at night) with a colour per sport =====
+   --red is kept as the accent's name because the whole app already uses it. */
+:root{--bg:#141D27;--panel:#1F2C38;--panel2:#26364A;--line:#2E3E50;--faint:#7D8C9A;--red:#F0C987;--red2:#F5D9A8;--on:#16202A;--text:#ECE9E1;--muted:#9AA6B2;--ok:#4FC08D;--warn:#F0A982;--sect:#C9A56A;--miss:#F0A982;
+--swim:#6FB7E8;--run:#6CCB9A;--bike:#B99AF0;--strength:#F29A76;--mma:#F08AA0;--recovery:#E5C46B;--other:#9AA6B2;--serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
+html.light{--bg:#F5F9FC;--panel:#FFFFFF;--panel2:#EAF2F8;--line:#D8E4EE;--faint:#7F94A5;--red:#1B5E8C;--red2:#124A70;--on:#FFFFFF;--text:#0B2239;--muted:#56697C;--ok:#1D8A63;--warn:#B4532A;--sect:#B84A28;--miss:#B4532A;
+--swim:#1B78B5;--run:#23845C;--bike:#7A52B8;--strength:#C2522C;--mma:#B03A5B;--recovery:#8F6A12;--other:#56697C}
+.sp-swim{--sp:var(--swim)}.sp-run{--sp:var(--run)}.sp-bike{--sp:var(--bike)}.sp-strength{--sp:var(--strength)}.sp-mma{--sp:var(--mma)}.sp-recovery{--sp:var(--recovery)}.sp-other{--sp:var(--other)}
+h1,html.light h1{font-size:26px;font-weight:650;text-transform:none;letter-spacing:-.01em;line-height:1.2;color:var(--text);margin:8px 0 16px}
+h2,.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--sect)}h2{margin:22px 2px 8px}
+.grp span,.grp a{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--muted)}.grp a{color:var(--red2)}
+.day-hero h1{font-size:24px;margin:4px 0 10px}
+.btn{color:var(--on);font-weight:600}.btn.ghost{color:var(--text)}.btn.add{color:var(--text);border-color:var(--line)}
+.chip.on,.seg button.on,.pill.type,.today-head,.lvl{color:var(--on)}
+.seg button.on{background:var(--panel);color:var(--text);box-shadow:0 1px 3px rgba(11,34,57,.18)}html:not(.light) .seg button.on{background:var(--red);color:var(--on)}
+.btn.danger,html.light .btn.danger{border-color:var(--miss);color:var(--miss)}
+.st-miss,.card.reminder b.red,.day-line.rem b{color:var(--miss)}
+.tick{border-color:var(--faint)}html.light .tick,html.light input[type=checkbox],html.light .btn.add{border-color:var(--faint)}
+.tick.on,.st-done,html.light .tick.on,html.light .st-done{color:#fff}
+.task-name{font-size:16px;font-weight:600}.task-tag{display:none}.task-row{min-height:60px;padding:11px 0}.task.done .task-name{color:var(--muted)}
+.stat,.timer,.fuel-cell b,.sport-tile b,.ring .ring-txt b,.day-name,.hero-title,.celebrate b{font-weight:700}
+.celebrate b,.hero-title{text-transform:none}.celebrate b,.celebrate small{color:#fff}
+.card.folder,.folder,.goal-card,.card.reminder{border-left:1px solid var(--line);border-radius:14px}.card.reminder{border:1px solid var(--line)}
+.card.reminder .btn:not(.ghost),html.light .card.reminder .btn:not(.ghost){background:var(--red);color:var(--on)}
+.quote,html.light .quote,.today .quote{border:0;padding:0;margin:0 2px 4px;font-family:var(--serif);font-style:normal;font-size:15.5px;color:var(--muted)}
+#nav,html.light #nav{background:color-mix(in srgb,var(--panel) 94%,transparent)}#nav a.on,html.light #nav a.on,#nav a.on svg{color:var(--red2)}
+#nav a{font-weight:500}#modal .sheet{border-top:0}
+#fab{color:var(--on);box-shadow:0 4px 14px rgba(11,34,57,.28)}
+.hero,html.light .hero{background:var(--panel);border-color:var(--line)}.pill.shift,html.light .pill.shift{border-color:var(--line);color:var(--muted);background:var(--panel2)}
+.done-banner{background:color-mix(in srgb,var(--ok) 14%,var(--panel));border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.toast,html.light .toast{background:#0B2239;color:#fff}
+.menu a{font-weight:600}.tucked{margin-top:22px}.tucked summary{padding:12px 2px;font-weight:600}
+/* header */
+.today-hero{height:190px}.th-date{font-family:var(--serif);font-size:25px;font-weight:600;text-transform:none;letter-spacing:0;margin:0 0 2px}.th-eye{font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.95}.th-text{color:#0B2239}
+/* session cards */
+.sc{padding:0;border-left:5px solid var(--sp);overflow:hidden}
+.sc-head{display:flex;align-items:center;gap:12px;width:100%;padding:14px;background:none;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer;min-height:66px}
+.sc-ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;background:color-mix(in srgb,var(--sp) 16%,var(--panel))}
+.sc-head b{display:block;font-size:17px;font-weight:650}.sc-head small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.sc-ch{color:var(--faint);transition:transform .15s}.sc-ch svg{width:18px;height:18px;display:block}.sc.open .sc-ch{transform:rotate(90deg)}
+.sc-ok{font-size:13px;font-weight:600;color:var(--ok);white-space:nowrap}
+.sc-body>div{padding:0 14px 14px}.sc-ex{padding:10px 0;border-top:1px solid var(--line)}
+.sc-l{display:flex;justify-content:space-between;gap:12px;font-size:15px}.sc-l b{font-weight:600}.sc-l>span{color:var(--muted);text-align:right;flex:none;max-width:48%}.sc-note{font-size:13px;color:var(--muted);margin-top:2px}
+/* weekly totals */
+.wt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.wt{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.wt-l{font-size:13px;font-weight:600;color:var(--sp)}.wt-n{white-space:nowrap}.wt-n b{font-size:20px;font-weight:700}.wt-n span{font-size:13px;color:var(--muted)}
+.wt-b{height:5px;border-radius:3px;background:color-mix(in srgb,var(--sp) 20%,var(--panel2));margin-top:6px;overflow:hidden}.wt-b i{display:block;height:5px;background:var(--sp)}
+/* week list */
+.wday{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 6px 9px 8px;margin-bottom:8px}
+.wday.is-today{border:2px solid var(--red)}.wday.rest{background:none}
+.wday button{font:inherit;color:inherit;border:0;cursor:pointer}.wday-d{width:42px;background:none;padding:2px 0;text-align:center;flex:none;line-height:1.15}.wday-d small{display:block;font-size:12px;color:var(--muted)}.wday-d b{font-size:19px;font-weight:650}
+.wday-m{flex:1;min-width:0}.wday-e{background:none;padding:8px;min-width:36px;color:var(--faint)}.wday-e svg{width:18px;height:18px;display:block}
+.chips-sp{display:flex;flex-wrap:wrap;gap:6px}.wday-m .small{margin-top:5px}
+.spc,.wday button.spc{display:inline-block;border-radius:9px;padding:6px 10px;font-size:14px;font-weight:600;line-height:1.3;background:color-mix(in srgb,var(--sp) 15%,var(--panel));color:color-mix(in srgb,var(--sp) 82%,var(--text));border:1px solid color-mix(in srgb,var(--sp) 38%,var(--panel))}
+.wday button.spc{min-height:36px}.spc.done{opacity:.75}
+/* move sheet, day page, month, sport tiles */
+.mv-d{display:flex;align-items:center;gap:12px;width:100%;padding:10px 4px;background:none;border:0;border-top:1px solid var(--line);color:var(--text);font:inherit;text-align:left;cursor:pointer}.mv-d.now{opacity:.5}
+.mv-w{width:40px;text-align:center;flex:none;line-height:1.15}.mv-w small{display:block;font-size:12px;color:var(--muted)}.mv-w b{font-size:18px}.mv-s{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}.mv .spc{padding:3px 8px;font-size:13px}
+.gh{display:flex;align-items:center;gap:10px;padding:14px 0 8px 12px;border-left:4px solid var(--sp);margin-top:12px}.gh b{display:block;font-size:17px}.gh small{color:var(--muted);font-size:13px}
+.msp{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}.msp i{width:9px;height:9px;border-radius:3px;background:var(--sp)}
+.sport-tile{border-top:4px solid var(--sp)}.sport-tile b{font-size:17px}
+.mkey{line-height:1.9}.mk{margin-right:12px}.mk i{background:var(--sp);border-radius:3px;width:9px;height:9px}
+.toast{width:max-content;max-width:88vw;text-align:center;font-weight:600}
+#app{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}

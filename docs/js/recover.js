@@ -130,7 +130,7 @@ PT.views.library = function (parts) {
     h('div', { class: 'row between' }, h('b', { style: { fontSize: '18px' } }, title), h('span', { class: 'red' }, '›')), h('div', { class: 'small muted' }, sub2));
   const sportTile = ([id, label, icon]) => {
     const n = id === 'recovery' ? s.routines.length : sessionsOf(id).length;
-    return h('a', { class: 'sport-tile', href: id === 'recovery' ? '#/library/recovery' : '#/library/sport/' + id },
+    return h('a', { class: 'sport-tile sp-' + id, href: id === 'recovery' ? '#/library/recovery' : '#/library/sport/' + id },
       h('span', { class: 'sp-ic' }, icon), h('b', {}, label), h('small', {}, n + (id === 'recovery' ? ' routines' : n === 1 ? ' session' : ' sessions')));
   };
   return h('div', {}, h('h1', {}, 'Sessions'),

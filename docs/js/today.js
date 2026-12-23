@@ -25,7 +25,7 @@ PT.applyTheme = () => {
   const t = PT.state.settings.theme || 'auto', ph = PT.phase();
   const dark = t === 'dark' || (t === 'auto' && ph === 'night');
   document.documentElement.classList.toggle('light', !dark);
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', dark ? '#0a0a0a' : '#f4f2ef');
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', dark ? '#141D27' : '#F5F9FC');
 };
 PT.applyTheme();
 setInterval(PT.applyTheme, 5 * 60 * 1000);
@@ -88,38 +88,23 @@ function doneAsPlanned(date) {
   PT.render(); PT.celebrate('Logged', done + ' of ' + planned + ' training days done this week');
 }
 
-const amtOf = en => {
-  if (en.skipped) return 'Skipped';
-  const x = PT.hasActual(en) ? en.actual : PT.hasPlan(en) ? en.plan : PT.entryTarget(en);
-  if (!x) return '';
-  return PT.exText(Object.assign({ kind: en.kind, unit: en.unit }, x));
-};
-
 /* ----- the screen ----- */
 PT.views.today = function () {
   PT.applyTheme();
   const date = PT.today(), day = PT.state.plan[date] || {}, exs = day.exs || [], done = PT.dayCompleted(date);
   const ph = PT.phase(), q = PT.dayQuote(date), tags = PT.dayTags(date);
-  const greet = (() => { const hr = new Date().getHours(); return hr < 5 ? 'Late night' : hr < 12 ? 'Morning' : hr < 17 ? 'Afternoon' : hr < 21 ? 'Evening' : 'Night'; })();
+  const greet = (() => { const hr = new Date().getHours(); return hr < 5 ? 'Still up' : hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : hr < 21 ? 'Good evening' : 'Good night'; })();
   const head = h('div', { class: 'today-hero ph-' + ph }, scene(ph),
     h('div', { class: 'th-text' },
-      h('div', { class: 'th-eye' }, greet + (PT.state.settings.name ? ', ' + PT.state.settings.name : '')),
-      h('div', { class: 'th-date' }, PT.niceDate(date)),
-      h('div', { class: 'th-sub' }, PT.shiftText(day.shift))));
+      h('div', { class: 'th-date' }, greet + (PT.state.settings.name ? ', ' + PT.state.settings.name : '')),
+      h('div', { class: 'th-eye' }, new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + (day.shift ? ' · ' + day.shift.start + '–' + day.shift.end : ''))));
 
-  // training
-  const train = h('div', { class: 'card tcard' + (done ? ' done' : '') },
-    h('div', { class: 'row between' },
-      h('div', {}, h('div', { class: 'eyebrow' + (done ? ' ok' : '') }, done ? 'Training · done ✓' : 'Training'),
-        h('div', { class: 'tc-title' }, PT.dayTitle(date) || 'Rest day')),
-      exs.length ? h('span', { class: 'lvl' }, 'Level ' + PT.dayLevel(date)) : null),
-    exs.length ? h('div', { class: 'tc-list' }, exs.map(en => h('a', { class: 'tc-row' + (PT.hasActual(en) ? ' done' : ''), href: '#/plan/' + date },
-      h('span', {}, PT.hasActual(en) ? h('span', { class: 'ok' }, '✓ ') : null, en.name, en.note ? h('span', { class: 'tc-note' }, en.note) : null), h('span', { class: 'muted' }, amtOf(en))))) :
-      h('p', { class: 'small muted' }, 'Nothing planned. Rest, stretch, or add a session.'),
-    exs.length && !done ? h('button', { class: 'btn block', onclick: () => doneAsPlanned(date) }, '✓ Done as planned') : null,
-    h('div', { class: 'row', style: { marginTop: '8px' } },
-      h('a', { class: 'btn ghost small grow', href: '#/plan/' + date }, exs.length ? (done ? 'Open day' : 'Edit / log details') : 'Plan today'),
-      exs.length ? null : h('button', { class: 'btn ghost small grow', onclick: () => PT.addExercises(date, PT.render) }, '+ Add session')));
+  // training: one card per session
+  const gs = PT.dayGroups(date), nDone = gs.filter(g => g.done).length;
+  const train = h('div', {}, h('h2', { class: 'grp' }, 'Training', gs.length ? h('span', {}, done || nDone === gs.length ? 'All done ✓' : nDone + ' of ' + gs.length + ' done') : null),
+    gs.length ? gs.map(g => PT.sessionCard(date, g)) : h('div', { class: 'card' }, h('b', {}, 'Rest day'), h('p', { class: 'small muted' }, 'Nothing planned. Rest, stretch, or add a session.'),
+      h('button', { class: 'btn ghost small', onclick: () => PT.addExercises(date, PT.render) }, '+ Add session')),
+    gs.length > 1 && !nDone && !done ? h('button', { class: 'btn block', onclick: () => doneAsPlanned(date) }, '✓ All done as planned') : null);
 
   // fuel left
   const t = PT.dayTargets(date), a = PT.fuelActual(date);
@@ -139,9 +124,10 @@ PT.views.today = function () {
 
   return h('div', { class: 'today' }, head,
     q ? h('div', { class: 'quote' }, '“' + q.text + '”', q.by ? h('small', {}, q.by) : null) : null,
-    PT.backupNudge ? PT.backupNudge() : null,
-    train, PT.whyBlock ? PT.whyBlock(date) : null, fuel, rec,
-    h('a', { class: 'btn ghost block', href: '#/plan', style: { marginTop: '6px' } }, 'This week ›'));
+    train, h('h2', { class: 'grp' }, 'This week', h('a', { href: '#/plan' }, 'Open week ›')), PT.weekTotalsBlock(PT.weekStart(date)) || h('p', { class: 'small muted' }, 'No training planned this week yet.'),
+    PT.whyBlock ? PT.whyBlock(date) : null, h('h2', {}, 'Fuel and recovery'), fuel,
+    rec || h('a', { class: 'card tap row between', href: '#/library/recovery' }, h('b', {}, 'Stretches and recovery'), h('span', { class: 'muted' }, '›')),
+    PT.backupNudge ? PT.backupNudge() : null);
 };
 
 /* ----- ＋ quick add: pick what, then the layout for it ----- */
