@@ -55,6 +55,18 @@ function placePlan(u) {
   st.planPlaced.push(u.id);
   return n;
 }
+// data.unplan: [{ date, from: [update ids], note?, clearNote? }] takes sessions an earlier update placed off one day
+// (never anything logged or added by hand); a copy is kept in state.replacedPlan.
+function unplan(u) {
+  const st = PT.state;
+  ((u.data && u.data.unplan) || []).forEach(x => {
+    const day = st.plan[x.date]; if (!day || PT.dayCompleted(x.date)) return;
+    const out = (day.exs || []).filter(en => (x.from || []).includes(en.fromUpdate) && !PT.hasActual(en));
+    if (out.length) { st.replacedPlan = st.replacedPlan || {}; st.replacedPlan[u.id] = Object.assign({}, st.replacedPlan[u.id], { [x.date]: { exs: out, note: day.note || '' } }); day.exs = day.exs.filter(en => !out.includes(en)); }
+    if (x.clearNote) day.note = (day.note || '').replace(x.clearNote, '').replace(/^\n+|\n+$/g, '');
+    if (x.note && !(day.note || '').includes(x.note)) day.note = day.note ? x.note + '\n' + day.note : x.note;
+  });
+}
 const COMPARE = ['name', 'kind', 'sets', 'reps', 'kg', 'laps', 'time', 'distance', 'rounds', 'notes'];
 const print = s => JSON.stringify([s.name, s.notes || '', (s.routineIds || []).length, (s.exercises || []).map(e => COMPARE.map(k => e[k] == null ? '' : String(e[k])))]);
 // Swap out an older plan (see "replaces" above). Tracked on its own, so it still runs if an older app version took the update in.
@@ -84,6 +96,7 @@ function replaceOld(u, list) {
 function apply(u, list) {
   const st = PT.state, d = u.data || {};
   replaceOld(u, list);
+  unplan(u);
   ['sessions', 'exercises', 'customStretches', 'routines', 'foods', 'meals', 'quotes'].forEach(k => { st[k] = st[k] || []; addNew(st[k], d[k]); });
   st.goalAreas = st.goalAreas || [];
   (d.goalAreas || []).forEach(a => {

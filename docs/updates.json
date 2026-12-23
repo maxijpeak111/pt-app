@@ -3774,6 +3774,22 @@
      }
     ]
    }
+  },
+  {
+   "id": "2026-12-23-clear-12-jan",
+   "title": "Tue 12 Jan cleared",
+   "data": {
+    "unplan": [
+     {
+      "date": "2027-01-12",
+      "from": [
+       "2026-12-15-session-library-jan-2027"
+      ],
+      "clearNote": "One stretch block at the end covers everything. Sauna last.",
+      "note": "No training today."
+     }
+    ]
+   }
   }
  ]
 }

@@ -106,3 +106,6 @@ Not yet checked on a real phone. Ideas for later: barcode scanning, accounts and
 - Update `2026-12-15-session-library-jan-2027`: 29 sessions (ids `lib27-*`, names match the owner's Session Library in Notion) and
   January 2027, replacing `2026-12-10-triathlon-jan-2027`. Optional sessions are day notes, so they never count as missed.
 - `sw.js` fetches with `cache: 'no-cache'` so code and data never arrive half old, half new.
+
+## v26 (23 Dec 2026)
+- updates.json `data.unplan: [{date, from:[update ids], clearNote?, note?}]` takes sessions an earlier update placed off one day (never logged or hand-added ones; copy in `state.replacedPlan`). Used to clear 12 Jan 2027.
